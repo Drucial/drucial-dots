@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ZenTerm's Settings rewrite this file, so only these lines are enforced; theme, translucency and ssh hosts stay per machine.
 set -euo pipefail
-managed='float|keybind|window-chrome|cursor-style-blink|cursor-thickness|hide-toolbar-buttons|reduce-motion|tab-inherit-cwd|bottom-drawer-fraction|attention-toast|completion-toast|toast-duration'
+managed='float|keybind|window-chrome|cursor-thickness|hide-toolbar-buttons|reduce-motion|tab-inherit-cwd|bottom-drawer-fraction'
 grep -vE "^[[:space:]]*((${managed})[[:space:]]*=|$)" || true
 cat <<'CONFIG'
 float = order:1 title:Nvim key:cmd+e icon:neovim command:nvim persist:dir
@@ -18,6 +18,7 @@ keybind = nav_down=ctrl+j
 keybind = nav_left=ctrl+h
 keybind = nav_right=ctrl+l
 keybind = nav_up=ctrl+k
+keybind = paste_selection=none
 keybind = rename_tab=cmd+ctrl+r
 keybind = rename_workspace=cmd+shift+r
 keybind = resize_down=cmd+ctrl+j
@@ -27,11 +28,8 @@ keybind = resize_up=cmd+ctrl+k
 keybind = search_selection=none
 keybind = toggle_focus_mode=cmd+enter
 window-chrome = true
-cursor-style-blink = true
 cursor-thickness = 3
 reduce-motion = off
 tab-inherit-cwd = true
-attention-toast = off
-completion-toast = off
-toast-duration = 5
+hide-toolbar-buttons = new-tab,bottom-drawer,right-drawer,scratch
 CONFIG
