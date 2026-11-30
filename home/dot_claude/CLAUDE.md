@@ -29,7 +29,8 @@ Never put a comment inside a function body. Never write banners, TODOs, history,
 
 ## Verification
 
-- Run the relevant tests, typecheck, lint, and build. Test behavior, not just compilation.
+- While iterating, run only the tests and lint that cover the change. Run the full gate (tests, typecheck, lint, build) once, before pushing.
+- Test behavior, not just compilation.
 - Distinguish failures you introduced from pre-existing ones.
 - Manual and visual QA is mine unless I ask.
 
