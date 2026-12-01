@@ -17,7 +17,7 @@ These hold at every commit. A step that would break one stops the run.
 - **No directive lost.** `same` fails when a tooling directive disappears.
 - **Every source file is in exactly one batch.** Checked before any agent starts.
 - **Nothing unverified is committed.** `same`, the formatter check and the linter pass on the files first.
-- **Nothing unverified is reported.** An agent's claim about a bug or a stale comment is checked against the code before it reaches the user.
+- **Nothing unverified is reported.** An agent's claim about a bug, a stale comment or a reshape target is checked against the code before it reaches the user.
 
 ## Language
 
@@ -105,6 +105,9 @@ The rules delete every comment inside a function body, including the ones record
 
 **Worth a ticket:**
 - <verified claim>, `<file:line>`, <why it matters>
+
+**Reshape targets:**
+- `<symbol>` at `<file:line>`: <rename, extraction, type, test or lint that replaces the deleted prose>
 
 **Dropped:**
 - <agent claim that did not verify>, <why>

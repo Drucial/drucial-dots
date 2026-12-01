@@ -41,6 +41,8 @@ Most comments in a typical repo break these rules and should go. When in doubt, 
 - Bugs or dead code you noticed, not fixed. Quote file:line.
 - Removed comments that repo docs point at.
 - Facts about external systems (APIs, libraries, platforms) that lived only in deleted comments.
+- Reshape targets: a deleted comment that explained surprising behavior in this repo's own code. Name the symbol, file:line, and the rename, extraction or type that would make the behavior obvious without prose.
+- Unencoded constraints: a comment like "must run before X" or "do not remove". Name the cheapest type, runtime check, test or lint that would enforce it.
 ```
 
 ## Second pass
