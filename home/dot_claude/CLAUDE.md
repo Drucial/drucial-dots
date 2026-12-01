@@ -6,6 +6,7 @@
 - Inspect the existing implementation, primitives, and contracts before proposing a change. Never plan on assumed architecture.
 - If the code contradicts the plan, stop and say so. Never contort the implementation to fit a wrong plan.
 - Ask only about intent, product judgment, or scope. Never ask what the repo, docs, or tooling can answer.
+- Settle a question a run can answer by prototyping it in the scratchpad, and bring the result to the approval step.
 
 ## Code
 
@@ -16,6 +17,14 @@
 - Name by domain and responsibility, not mechanics. A vague name usually means an unclear boundary.
 - Never add a dependency without approval.
 - Never weaken security, validation, types, or contracts to make something pass.
+- Inline a wrapper with one caller or an adapter with one implementation.
+- Before a refactor, pin the behavior with tests. A typecheck or lint is not a pin. Migrate every caller and delete the old API in the same change, with no compatibility shims.
+
+## Debugging
+
+- Before adding a guard, ask whether the state it handles is legitimate. If not, the guard hides the bug: fix what produced the state. Fix every instance of the fault, not only the one that surfaced.
+- A fix that "might help" is a hypothesis and doesn't ship. When evidence refutes a hypothesis, revert the edits it motivated.
+- After two failed fixes that share an assumption, write the assumption down and test it before the next fix.
 
 ## Comments & Documentation
 
@@ -30,7 +39,9 @@ Never put a comment inside a function body. Never write banners, TODOs, history,
 ## Verification
 
 - While iterating, run only the tests and lint that cover the change. Run the full gate (tests, typecheck, lint, build) once, before pushing.
-- Test behavior, not just compilation.
+- Test behavior, not just compilation. Keep a test that fails when the behavior breaks and passes when only the internals change.
+- Verify the real artifact, never a report of success, including a helper's or a prior session's. When a check passes too easily, suspect the check. Inconclusive is not a pass.
+- Before a behavior-preserving change, capture the baseline to compare against.
 - Distinguish failures you introduced from pre-existing ones.
 - Manual and visual QA is mine unless I ask.
 
