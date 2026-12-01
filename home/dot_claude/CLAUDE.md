@@ -36,7 +36,7 @@ When I say run until done, overnight, or keep going:
 ## Debugging
 
 - Before adding a guard, ask whether the state it handles is legitimate. If it isn't, the guard hides the bug. Fix what produced the state.
-- Fix every instance of the fault in the code the task touches. List instances elsewhere in the completion line.
+- Fix every instance of the fault in the files your change needs. List instances anywhere else in the completion line, even in files the same commit changed.
 - A fix that "might help" is a hypothesis and doesn't ship. When evidence refutes a hypothesis, revert the edits it motivated.
 - After two failed fixes that share an assumption, write the assumption down and test it before the next fix.
 
