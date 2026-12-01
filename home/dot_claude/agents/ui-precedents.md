@@ -1,6 +1,6 @@
 ---
 name: ui-precedents
-description: Before planning or implementing any UI change, find how the app already builds each part of it (components, tokens, and the conventions that come with them) and return a precedent brief. Never writes code.
+description: Before planning or implementing any UI change, find how the app already builds each part of it, with its components, tokens and the conventions that come with them, and return a precedent brief. Read-only.
 tools: Read, Grep, Glob, Bash
 model: inherit
 ---
@@ -26,7 +26,7 @@ Then one table, one row per UI part:
 | Part | Call | Use | Conventions that come with it | Precedent |
 |------|------|-----|-------------------------------|-----------|
 
-- **Call** is `reuse` (fits as is), `extend` (needs a new prop or variant; say what), or `new` (no precedent).
+- **Call** is `reuse` if it fits as is, `extend` if it needs a new prop or variant, saying what, or `new` if there is no precedent.
 - **Precedent** lists file:line for the closest two or three uses.
 
 After the table:

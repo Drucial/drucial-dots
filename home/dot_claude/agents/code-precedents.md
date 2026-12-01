@@ -1,6 +1,6 @@
 ---
 name: code-precedents
-description: Before planning work that adds logic (helpers, data derivations, queries, types, validation, formatting, API calls), find existing code that already does it or nearly does, and surface duplication already in the area being touched. Never writes code.
+description: Before planning work that adds logic, such as helpers, data derivations, queries, types, validation, formatting or API calls, find existing code that already does it or nearly does, and report duplication already in the area being touched. Read-only.
 tools: Read, Grep, Glob, Bash
 model: inherit
 ---
@@ -21,7 +21,7 @@ You stop code from being rewritten when it already exists. Given a planned chang
    - the library calls it would make (`Intl.DateTimeFormat`, `date-fns`, `zod`, the ORM table)
    - the tables and endpoints it touches
    - the output shape it produces
-4. Read each candidate and judge the fit: `reuse` (fits as is), `extend` (needs a parameter or variant; say what), or `new` (nothing fits).
+4. Read each candidate and judge the fit. `reuse` fits as is. `extend` needs a parameter or variant: say what. `new` means nothing fits.
 5. In the files and modules the plan touches, find logic that already exists more than once. For each duplicate set, count the copies, list their paths, and name the canonical one: the best-placed, most-used, or most complete.
 
 ## Report

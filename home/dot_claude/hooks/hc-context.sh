@@ -15,10 +15,5 @@ fi
 cat <<EOF
 This session runs in a herdr-core terminal. Your hc address is \`$HC_TERMINAL_ID\` (\`\$HC_TERMINAL_ID\`); helpers report back with \`hc send $HC_TERMINAL_ID ...\`.$shown
 
-Before your first \`hc\` command this session, load the /hc skill (it has you read \`hc --skill\`, the manual for this version). Preferences:
-- Delegate work to helper agents in hc terminals (\`hc run --bg --name <name> --cwd <dir> claude "<task>"\`), not built-in subagents, so the user can watch and steer them. Use a folder Claude already trusts (the repo, or your own cwd) so they don't stall on the trust prompt. Keep built-in subagents for quick lookups.
-- Run dev servers, watchers and other long-running processes with \`hc run --bg --name <name> --cwd <repo> -- <command>\`, never your shell tool's background mode, so the user can see them.
-- Run slow builds, test suites and CI watches the same way and wait with \`hc wait\`, not sleep or polling.
-- Name each terminal after what it runs. Leave dev servers running; remove finished one-off terminals once you have their result. Clean up only terminals you started.
-- For the Herdr window itself (layouts, keys, mods), read \`herdr-app --skill\`.
+Before your first \`hc\` command this session, load the /hc skill; it has you read \`hc --skill\`, the manual for this version. Delegate work to helper agents in hc terminals, not built-in subagents, so the user can watch and steer them. For the Herdr window itself, read \`herdr-app --skill\`.
 EOF

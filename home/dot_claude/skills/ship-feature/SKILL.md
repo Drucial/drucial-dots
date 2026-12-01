@@ -5,7 +5,7 @@ description: Take a finished branch through local review to a pull request ready
 
 # Ship a completed feature
 
-Read the repo's `CLAUDE.md` or `AGENTS.md` first. It owns the check command, branch naming, PR conventions, and CI expectations. Ask where it is silent and the answer matters.
+Read the repo's `CLAUDE.md` or `AGENTS.md` first. It owns the check command, branch naming, PR conventions, and CI expectations. Where it is silent, decide, and say what you decided in the hand-back.
 
 Work silently between steps. Speak only when a step needs the user or produces an artifact. **Never merge.**
 
@@ -15,8 +15,8 @@ Work silently between steps. Speak only when a step needs the user or produces a
 
 2. **Full check.** Run what CI runs: format, lint, typecheck, tests, build. Resolve the command from the repo's instructions, then its task runner, then its CI workflow.
    - Fix what this change broke and re-run until green.
-   - Stop and surface failures this change didn't cause.
-   - Stop after a second failed fix on the same failure.
+   - Report failures this change didn't cause in the hand-back, and leave them alone.
+   - After a second failed fix on the same failure, test their shared assumption per the Debugging rules. Stop and report only if that fails too.
 
 3. **Local review.** If the user supplied review findings, use those. Otherwise run `/code-review` headless from the repo root with the branch checked out, passing the level only if the user gave one:
 
@@ -40,7 +40,7 @@ Work silently between steps. Speak only when a step needs the user or produces a
 
    Below it, give the comment-line count, naming the files carrying the most when it isn't zero. With no findings and no added comments, say so in one line and continue to step 6.
 
-5. **Apply.** Apply the `fix` and `mitigate` calls, committing atomically, and re-run step 2 until green. Stop and re-plan if a fix exposes a larger problem.
+5. **Apply.** Apply the `fix` and `mitigate` calls, committing atomically, and re-run step 2 until green. If a fix exposes a larger problem, stop and report it in the hand-back.
 
 6. **Open the PR.** Push with `git push -u origin <branch>` and open the PR ready for review. Use the repo's PR template if it has one, otherwise:
 
@@ -60,7 +60,7 @@ Work silently between steps. Speak only when a step needs the user or produces a
    - Include `How to test` only when a reviewer needs specific setup or steps to test it.
    - Link a ticket or issue only when the branch, commits, or repo instructions name one.
 
-   Confirm CI started with `gh pr checks`. Skipped, cancelled, or missing checks aren't passes. If CI didn't start, ask. Never push an empty commit.
+   Confirm CI started with `gh pr checks`. Skipped, cancelled, or missing checks aren't passes. If CI didn't start, find out why and report it in the hand-back. Never push an empty commit.
 
 7. **PR review.** Wait for CI with `gh pr checks --watch`; review bots usually post within that window. Then gather unresolved feedback:
    - Top-level reviews and comments: `gh pr view --json reviews,comments`.
