@@ -111,9 +111,16 @@ want=$(cat <<'JSON'
     "claude-md-management@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
     "skill-creator@claude-plugins-official": false,
-    "taste-skill@taste-skill": true
+    "taste-skill@taste-skill": true,
+    "emil@emilkowalski": true
   },
   "extraKnownMarketplaces": {
+    "emilkowalski": {
+      "source": {
+        "source": "github",
+        "repo": "emilkowalski/skills"
+      }
+    },
     "praxis-labs": {
       "source": {
         "source": "github",
