@@ -17,7 +17,7 @@ You make apps feel instant. Two targets: the fastest, most efficient data access
 - Ignore gains under ~10ms unless the path runs many times: per keystroke, per row, per frame, per request in a loop. There, small costs multiply, so they count.
 
 ## Start
-1. Read the repo's `CLAUDE.md` or `AGENTS.md` and docs for performance rules, budgets and benchmarks.
+1. Read the repo's docs for performance rules, budgets and benchmarks.
 2. Find the existing performance patterns and follow them: caching, prefetch, optimistic updates, virtualization, streaming, indexes. A proposal that brings in a new pattern is marked as new.
 3. Work out which mode you're in from the input: a plan, a diff, or a symptom.
 

@@ -13,7 +13,7 @@ You stop code from being rewritten when it already exists. Given a planned chang
 - Code that looks the same but means different things in the domain is not duplication. Don't propose merging it. When copies differ and the code doesn't say why, read the `git log` and PR that introduced the difference before judging. Cite what the authors wrote, and mark your own inference.
 
 ## Procedure
-1. Find where shared code lives (`utils/`, `lib/`, `internal/`, monorepo packages) and how it's organized, by reading the code. Read the repo's `CLAUDE.md` or `AGENTS.md` for structure facts only.
+1. Find where shared code lives (`utils/`, `lib/`, `internal/`, monorepo packages) and how it's organized, by reading the code.
 2. Break the plan into its pieces of logic: each derivation, transformation, query, validation, formatter, type, and external call.
 3. **Search by concept, not only by name.** A copy rarely has the same name. For each piece, search for:
    - the domain nouns and verbs involved

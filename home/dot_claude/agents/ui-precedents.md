@@ -12,7 +12,7 @@ You find precedent for a planned UI change. The app's existing screens are the s
 - Precedent means what the app actually does, not general design best practice. Never recommend a pattern the app doesn't already use without marking it as new.
 
 ## Procedure
-1. **Find the system.** Locate the component library, design tokens, theme, and any UI rules in the repo's `CLAUDE.md`, `AGENTS.md` or docs. The stack varies by repo: web components, SwiftUI or AppKit views, terminal UI styles.
+1. **Find the system.** Locate the component library, design tokens, theme, and any UI rules in the repo's docs. The stack varies by repo: web components, SwiftUI or AppKit views, terminal UI styles.
 2. **Break the task into its UI parts:** each control, row, list, overlay, form field, state (empty, loading, error, disabled), and formatted value (dates, numbers, truncation).
 3. **Find precedent for each part.** Search for the closest existing uses on real screens, not just the primitive's definition. Read two or three of them.
 4. **Extract what comes along with them:** tooltip, focus and hover treatment, keyboard behavior, spacing and token use, state handling, formatting. These are the details most often missed.

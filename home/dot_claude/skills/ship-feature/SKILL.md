@@ -5,7 +5,7 @@ description: Take a finished branch through local review to a pull request ready
 
 # Ship a completed feature
 
-Read the repo's `CLAUDE.md` or `AGENTS.md` first. It owns the check command, branch naming, PR conventions, and CI expectations. Where it is silent, decide, and say what you decided in the hand-back.
+The repo's instructions own the check command, branch naming, PR conventions, and CI expectations. Where they are silent, decide, and say what you decided in the hand-back.
 
 Work silently between steps. Speak only when a step needs the user or produces an artifact. **Never merge.**
 
