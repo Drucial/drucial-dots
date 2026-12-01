@@ -55,7 +55,6 @@ want=$(cat <<'JSON'
     ],
     "defaultMode": "auto"
   },
-  "model": "opus",
   "hooks": {
     "SessionStart": [
       {
