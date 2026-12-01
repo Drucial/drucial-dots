@@ -51,10 +51,7 @@ want=$(cat <<'JSON'
       "Read(**/.env.*)"
     ],
     "ask": [
-      "mcp__*inear*__create_*",
-      "mcp__*inear*__update_*",
-      "mcp__*inear*__save_*",
-      "mcp__*inear*__delete_*"
+      "mcp__claude_ai_Linear__delete_*"
     ],
     "defaultMode": "auto"
   },
