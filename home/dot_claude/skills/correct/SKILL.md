@@ -30,9 +30,9 @@ Group mistakes into classes. A class counts once it has happened twice. Keep one
 
 A class whose prose rule already exists and still repeats is the signal to move it up a level, not to reword it.
 
-## 3. Propose, then wait
+## 3. Fix and report
 
-Present one table and wait for approval:
+Apply each kept class as below, then present one table:
 
 ```text
 | # | Class | Evidence | Level | Change | Why not higher |
@@ -41,8 +41,8 @@ Present one table and wait for approval:
 
 Below it, list the classes you rejected, one line each with the reason.
 
-## 4. Fix and prove
+## 4. Prove each fix
 
-Apply only approved rows, one commit per class, each with any test it needs. Prove each new check fails on a real past instance of the mistake, then passes on the fix. A check must run the same command locally and in CI.
+Commit each class on its own, each with any test it needs. Prove each new check fails on a real past instance of the mistake, then passes on the fix. A check must run the same command locally and in CI.
 
 Never push or open a PR without asking.
