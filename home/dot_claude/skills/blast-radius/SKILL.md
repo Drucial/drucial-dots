@@ -1,11 +1,11 @@
 ---
 name: blast-radius
-description: Find what a change could break beyond its diff, prove the one fact its safety rests on by running real code, and say whether it is small enough to ship or fix without review. Use for a PR, branch, diff or planned fix when the user asks for the blast radius, what a change could break, or whether it is safe to ship blind, and before shipping a small diff without review. Read-only.
+description: Find what a change could break beyond its diff, prove the one fact its safety rests on by running real code, and say whether it is safe to merge at will. Use for a PR, branch, diff or planned fix when the user asks for the blast radius, what a change could break, or whether it is safe to merge or apply without a close look. Read-only. It never replaces a code review.
 ---
 
 # Blast radius
 
-Find what a change breaks somewhere else, and decide whether it can ship without review.
+Find what a change breaks somewhere else, and decide whether it is safe to merge at will. This is a merge check, not a review: it never replaces or skips a code review.
 
 Listing callers is not the job; grep does that in a second. The job is the breakage grep won't show. A writeup that sounds right is worthless, because it reads the same whether or not it is true. Find the one or two facts the change's safety depends on and prove them by running code.
 
@@ -41,12 +41,12 @@ Level 4 is usually one small script that imports the library version the app shi
 
 ## Verdict
 
-- **Ship blind.** The safety fact reached level 4 or 5, no confirmed risk is worse than low likelihood and low cost, and nothing past grep is left unchecked. The caller may ship or fix without review.
-- **Review.** Anything else. Name what a reviewer must check.
+- **Merge at will.** The safety fact reached level 4 or 5, no confirmed risk is worse than low likelihood and low cost, and nothing past grep is left unchecked.
+- **Look first.** Anything else. Name what the user must check before merging.
 
 ## Report
 
-- **Verdict.** Ship blind or review, with the reason in one line.
+- **Verdict.** Merge at will or look first, with the reason in one line.
 - **What it does.** What changed, including the part that isn't obvious.
 - **Safety fact.** The fact, its proof level, and the proof: the script path and its output. If unproven, say so.
 - **Risks.** How each breaks, `file:line`, likelihood and cost, and how to check it.

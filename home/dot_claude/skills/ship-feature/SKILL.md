@@ -18,7 +18,7 @@ Work silently between steps. Speak only when a step needs the user or produces a
    - Stop and surface failures this change didn't cause.
    - Stop after a second failed fix on the same failure.
 
-3. **Local review.** If the user supplied review findings, use those. Otherwise run the **blast-radius** skill on the branch first. A ship-blind verdict skips the code review: carry its verdict into the hand-back and continue to step 6. Otherwise run `/code-review` headless from the repo root with the branch checked out, passing the level only if the user gave one:
+3. **Local review.** If the user supplied review findings, use those. Otherwise run `/code-review` headless from the repo root with the branch checked out, passing the level only if the user gave one:
 
    ```bash
    NO_WRITES='Edit Write NotebookEdit Bash(git push:*) Bash(git commit:*) Bash(git checkout:*) Bash(git switch:*) Bash(git reset:*) Bash(git restore:*) Bash(git stash:*) Bash(git clean:*) Bash(git rebase:*) Bash(git merge:*) Bash(git fetch:*) Bash(git branch:*) Bash(git worktree:*) Bash(git tag:*) Bash(gh pr comment:*) Bash(gh pr review:*) Bash(gh pr edit:*) Bash(gh pr merge:*) Bash(gh pr ready:*) Bash(gh pr close:*) Bash(gh pr checkout:*)'
@@ -70,7 +70,7 @@ Work silently between steps. Speak only when a step needs the user or produces a
 
    Triage the feedback as in step 4, apply as in step 5, and push. Never reply to or resolve threads unless the user asks. If the push draws new reviews or CI failures, repeat once, then stop and report. With no reviews by the time CI finishes, note it and continue.
 
-8. **Hand back.** Omit empty lines:
+8. **Hand back.** Run the **blast-radius** skill on the PR as it now stands. Its verdict says whether the user can merge it at will; it never skips a review step. Omit empty lines:
 
    ```text
    **PR** <link>
