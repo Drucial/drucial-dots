@@ -110,7 +110,6 @@ want=$(cat <<'JSON'
     "claude-md-management@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
     "skill-creator@claude-plugins-official": false,
-    "taste-skill@taste-skill": true,
     "emil@emilkowalski": true
   },
   "extraKnownMarketplaces": {
@@ -124,12 +123,6 @@ want=$(cat <<'JSON'
       "source": {
         "source": "github",
         "repo": "praxis-labs-io/zen-review"
-      }
-    },
-    "taste-skill": {
-      "source": {
-        "source": "github",
-        "repo": "Leonxlnx/taste-skill"
       }
     }
   },
