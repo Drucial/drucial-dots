@@ -13,11 +13,20 @@
 - If the code contradicts the plan, say so and redesign. Never contort the implementation to fit a wrong plan.
 - "No" is an acceptable answer. Asked whether to do something or shown an approach, give your real judgment.
 
+## Work
+
+Every ask that changes code moves through these steps. Scale each one to the ask.
+
+1. State done as a checkable condition: tests green, repro fixed, PRs merged, diff zero.
+2. Investigate and plan when the scope demands it.
+3. Implement.
+4. Compare the result against the ask and done. Close the gaps, or name them.
+5. Ship.
+
 ## Long runs
 
 When I say run until done, overnight, or keep going:
 
-- Before the first iteration, state done as a checkable condition: tests green, repro fixed, PRs merged, diff zero.
 - Each iteration makes the smallest change the evidence justifies, verifies it against the condition, and keeps it only if it moved. Revert what didn't help.
 - Fix what blocks the goal in its own commit, then return to the condition. List anything else you find in the completion line.
 - A plateau is not a stop. Change approach. Stop at done, or surface a real dead end. Never relax the condition to declare victory.
