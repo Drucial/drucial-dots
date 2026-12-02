@@ -73,7 +73,7 @@ Never put a comment inside a function body. Never write banners, TODOs, history,
 - Commit at meaningful, complete checkpoints. Never commit a broken state.
 - Keep commits atomic. Tests go in the same commit as the behavior they verify.
 - Commit messages are terse and describe intent.
-- Create worktrees with EnterWorktree, never `git worktree add`.
+- Default work to worktrees, reserving main checkout work for explicit asks.
 
 ## Writing
 
