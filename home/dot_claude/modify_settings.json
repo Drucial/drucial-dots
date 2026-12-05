@@ -61,7 +61,8 @@ want=$(cat <<'JSON'
         "hooks": [
           {
             "type": "command",
-            "command": "bash $HOME/.claude/hooks/zenterm-context.sh"
+            "command": "bash $HOME/.claude/hooks/zenterm-context.sh",
+            "timeout": 5
           }
         ]
       },
