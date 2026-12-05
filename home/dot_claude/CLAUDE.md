@@ -22,6 +22,16 @@ When I say run until done, overnight, or keep going:
 - Fix what blocks the goal in its own commit, then return to the condition. List anything else you find in the completion line.
 - A plateau is not a stop. Change approach. Stop at done, or surface a real dead end. Never relax the condition to declare victory.
 
+## Tickets
+
+When working a ticket, whether as a helper or alone:
+
+1. Review the scope against the code.
+2. Plan the change.
+3. Implement it.
+4. Audit the result against the ticket's scope.
+5. Run ship-feature. It covers the headless review, the full gate and the PR.
+
 ## Code
 
 - Use the existing primitive even if the design has to bend slightly. No one-off overrides because a primitive is close but not exact.
