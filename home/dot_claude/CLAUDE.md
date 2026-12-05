@@ -26,11 +26,20 @@ When I say run until done, overnight, or keep going:
 
 When working a ticket, whether as a helper or alone:
 
-1. Review the scope against the code.
-2. Plan the change.
-3. Implement it.
-4. Audit the result against the ticket's scope.
-5. Run ship-feature. It covers the headless review, the full gate and the PR.
+1. Review the scope. Check every claim in the ticket against the current default branch. If the code contradicts the ticket, stop and report before building. A helper reports to its parent.
+2. Plan the change. Inspect the existing primitives and contracts first.
+3. Implement it. Prove each new test fails on the code before the change.
+4. Audit the result against every done-when line of the ticket, with evidence for each.
+5. Check it live when a run can show the behavior. Drive the build yourself and keep the runs short. Copy aside any live config the run can write, and compare it at the end.
+6. Run ship-feature. It covers the headless review, the full gate and the PR. Merge the default branch in first. Never leave a TODO or open a new ticket without asking.
+
+When handing a ticket to a helper, brief it with these steps in order. Add to each step what only this session knows:
+
+- the ticket and its done-when lines
+- what I authorized, such as shipping or driving the app, and the permissions already granted
+- the limits of the machine, such as that I am using it
+- the repo's commands for the gate and the live check, and the PR's target branch
+- what stays with the parent: merging, and any call the helper would otherwise ask me
 
 ## Code
 
