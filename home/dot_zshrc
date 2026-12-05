@@ -18,7 +18,10 @@ HISTSIZE=32768
 SAVEHIST=$HISTSIZE
 setopt APPEND_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE
 
-autoload -Uz compinit && compinit
+# Keeps compinit's dump and the temp files racing shells leave behind out of ~.
+ZSH_COMPDUMP="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump"
+mkdir -p "${ZSH_COMPDUMP:h}"
+autoload -Uz compinit && compinit -d "$ZSH_COMPDUMP"
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 zstyle ':completion:*' menu select
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
