@@ -106,7 +106,7 @@ and hidden icons, so a layout changed on the bar must be copied into the script
 by hand. ZenTerm's `config` too: its `modify_` script sets my floats, keybinds
 and settings, keeping each machine's theme, translucency and ssh hosts, so a
 float or setting changed in ZenTerm must be copied into the script by hand.
-Ardia's `config.json` is a plain file: Ardia reads it but never writes it, so a
+Ardia's `config.json`, macOS only, is a plain file: Ardia reads it but never writes it, so a
 setting changed in Ardia's Settings must be copied in by hand (`ardia config set`),
 or Ardia reverts it at the next launch. Themes stay out of it.
 ZenTerm's `workspaces` is untracked: each Mac lists the projects it has. nvim's `lazy-lock.json` is untracked: each machine keeps its own
