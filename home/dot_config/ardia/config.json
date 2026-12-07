@@ -1,0 +1,25 @@
+{
+  "$schema": "./config.schema.json",
+  "settings": {
+    "appearance": "dark",
+    "interfaceStyle": "classic",
+    "glassTintWithTheme": true,
+    "pageFrame": 8,
+    "addressBar": "sidebar",
+    "commandBarPlacement": "centred",
+    "autoHideTabs": true,
+    "hideToolbarWhileScrolling": true,
+    "sidebarWidth": 230,
+    "balancedTopApps": true,
+    "extendWebsiteColor": false,
+    "newTabPosition": "top",
+    "newTabButtonPosition": "top",
+    "newTabOpens": "commandBar",
+    "newTabLinksOpenIn": "tab",
+    "undoReopensClosedTab": true,
+    "shareTabsAcrossWindows": true,
+    "cleanUpInactiveTabsAfterMinutes": 720,
+    "openLinksInLittleArdia": false,
+    "littleArdiaOpensNewTabLinks": false
+  }
+}

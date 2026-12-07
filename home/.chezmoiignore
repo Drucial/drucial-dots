@@ -9,6 +9,7 @@
 {{ if ne .chezmoi.os "darwin" }}
 .zshrc
 .zprofile
+.config/ardia
 .config/rex
 .config/zen-term
 {{ end }}
