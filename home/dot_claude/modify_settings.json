@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Claude Code rewrites settings.json, so only these keys are set; the rest stays Claude's, and ZenTerm owns its SessionStart hook.
+# Claude Code rewrites settings.json, so only these keys are set; the rest stays Claude's, and ZenTerm owns its SessionStart hook on macOS, the only OS it runs on.
 set -euo pipefail
 input=$(cat; printf x)
 input=${input%x}
@@ -149,8 +149,10 @@ want=$(cat <<'JSON'
 }
 JSON
 )
-merged=$(printf '%s' "$input" | jq --indent 2 --argjson want "$want" '
-  [.hooks.SessionStart[]? | select(any(.hooks[]?; .command | test("/zenterm-context\\.sh")))] as $zenterm
+on_mac=false
+[ "$(uname -s)" = Darwin ] && on_mac=true
+merged=$(printf '%s' "$input" | jq --indent 2 --argjson want "$want" --argjson onMac "$on_mac" '
+  [.hooks.SessionStart[]? | select($onMac and any(.hooks[]?; .command | test("/zenterm-context\\.sh")))] as $zenterm
   | . * $want
   | .hooks.SessionStart = $zenterm + $want.hooks.SessionStart')
 if [ "$(printf '%s' "$input" | jq -S .)" = "$(printf '%s' "$merged" | jq -S .)" ]; then
