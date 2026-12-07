@@ -15,8 +15,6 @@ brew:
     - mise
     - mole
     - neovim
-    - playwright-cli
-    - playwright-mcp
     - poppler
     - render
     - resvg
