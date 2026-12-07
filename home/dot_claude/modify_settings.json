@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Claude Code rewrites settings.json, so only these keys are set; the rest stays Claude's.
+# Claude Code rewrites settings.json, so only these keys are set; the rest stays Claude's, and ZenTerm owns its SessionStart hook.
 set -euo pipefail
-input=$(cat)
-[ -n "$input" ] || input="{}"
+input=$(cat; printf x)
+input=${input%x}
+[[ $input =~ [^[:space:]] ]] || input="{}"
 want=$(cat <<'JSON'
 {
   "cleanupPeriodDays": 90,
@@ -57,15 +58,6 @@ want=$(cat <<'JSON'
   },
   "hooks": {
     "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash $HOME/.claude/hooks/zenterm-context.sh",
-            "timeout": 5
-          }
-        ]
-      },
       {
         "hooks": [
           {
@@ -157,4 +149,12 @@ want=$(cat <<'JSON'
 }
 JSON
 )
-printf '%s' "$input" | jq --indent 2 '. * $want' --argjson want "$want"
+merged=$(printf '%s' "$input" | jq --indent 2 --argjson want "$want" '
+  [.hooks.SessionStart[]? | select(any(.hooks[]?; .command | test("/zenterm-context\\.sh")))] as $zenterm
+  | . * $want
+  | .hooks.SessionStart = $zenterm + $want.hooks.SessionStart')
+if [ "$(printf '%s' "$input" | jq -S .)" = "$(printf '%s' "$merged" | jq -S .)" ]; then
+  printf '%s' "$input"
+else
+  printf '%s\n' "$merged"
+fi
