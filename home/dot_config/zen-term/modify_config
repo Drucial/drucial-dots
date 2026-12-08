@@ -19,7 +19,11 @@ keybind = nav_down=ctrl+j
 keybind = nav_left=ctrl+h
 keybind = nav_right=ctrl+l
 keybind = nav_up=ctrl+k
+keybind = next_pane=cmd+]
+keybind = next_tab=cmd+shift+]
 keybind = paste_selection=none
+keybind = prev_pane=cmd+[
+keybind = prev_tab=cmd+shift+[
 keybind = rename_tab=cmd+ctrl+r
 keybind = rename_workspace=cmd+shift+r
 keybind = resize_down=cmd+ctrl+j
