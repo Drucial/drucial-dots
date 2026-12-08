@@ -54,8 +54,6 @@ The queue halts at the failed check. Decide which kind it is, and ask if it's un
 - **Bug:** the behavior is broken. Investigate, find the root cause, and fix it. Never patch the symptom.
 - **Design change:** it works as built, but the user wants it different. Make the change they described. Ask only if what they want is unclear.
 
-If a second fix for the same check fails, stop editing and dispatch `bug-triage` with the check, expected and observed behavior, the diff, the attempted fixes, and the evidence. Withhold your hypothesis. Verify its findings before forming a new plan.
-
 If the user defers the fix, record **failed, deferred** and resume.
 
 ## 5. Fix and re-run

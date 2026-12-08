@@ -51,4 +51,3 @@ Level 4 is usually one small script that imports the library version the app shi
 - **Safety fact.** The fact, its proof level, and the proof: the script path and its output. If unproven, say so.
 - **Risks.** How each breaks, `file:line`, likelihood and cost, and how to check it.
 - **Cleared.** What was checked and why it's fine.
-- **Catching test.** The cheapest test or repro that would catch the real bug, with the script written.

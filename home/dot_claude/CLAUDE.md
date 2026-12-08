@@ -28,7 +28,7 @@ When working a ticket, whether as a helper or alone:
 
 1. Review the scope. Check every claim in the ticket against the current default branch. If the code contradicts the ticket, stop and report before building. A helper reports to its parent.
 2. Plan the change. Inspect the existing primitives and contracts first.
-3. Implement it. Prove each new test fails on the code before the change.
+3. Implement it.
 4. Audit the result against every done-when line of the ticket, with evidence for each.
 5. Check it live when a run can show the behavior. Drive the build yourself and keep the runs short. Copy aside any live config the run can write, and compare it at the end.
 6. Run ship-feature. It covers the headless review, the full gate and the PR. Merge the default branch in first. Never leave a TODO or open a new ticket without asking.
@@ -50,7 +50,7 @@ When handing a ticket to a helper, brief it with these steps in order. Add to ea
 - Name any new pattern, abstraction, or extension of a primitive in your completion line.
 - Name by domain and responsibility, not mechanics. A vague name usually means an unclear boundary.
 - Never weaken security, validation, types, or contracts to make something pass.
-- Before a refactor, pin the behavior with tests. A typecheck or lint is not a pin. Migrate every caller and delete the old API in the same change, with no compatibility shims.
+- In a refactor, migrate every caller and delete the old API in the same change, with no compatibility shims.
 
 ## Debugging
 
@@ -72,7 +72,6 @@ Never put a comment inside a function body. Never write banners, TODOs, history,
 ## Verification
 
 - While iterating, run only the tests and lint that cover the change. Run the full gate once, before pushing: tests, typecheck, lint, build.
-- Test behavior, not just compilation. Keep a test that fails when the behavior breaks and passes when only the internals change.
 - Verify the real artifact, never a report of success, including a helper's or a prior session's. When a check passes too easily, suspect the check. Inconclusive is not a pass.
 - Before a behavior-preserving change, capture the baseline to compare against.
 - Distinguish failures you introduced from pre-existing ones.

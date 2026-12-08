@@ -1,6 +1,6 @@
 ---
 name: runbook
-description: Build a short checklist for reviewing the UX and UI a branch changed, one check per changed view that needs a person's judgment. Functionality, and anything Claude can check itself, stays out. Flags defects and missing tests found along the way. Use when the user asks for a runbook, a UI review list, or a handover list. Read-only.
+description: Build a short checklist for reviewing the UX and UI a branch changed, one check per changed view that needs a person's judgment. Functionality, and anything Claude can check itself, stays out. Flags defects found along the way. Use when the user asks for a runbook, a UI review list, or a handover list. Read-only.
 ---
 
 # Runbook
@@ -45,11 +45,9 @@ A view is a screen, a component state, or an interaction whose look or feel the 
 
 The count follows the size of the UI change. Zero is valid: say nothing a user sees or feels changed.
 
-## 3. Defects and missing tests
+## 3. Defects
 
 **Defects.** A bug found reading the diff leads the output. Say what breaks and when. Never write the fix.
-
-**Missing tests.** Functionality no test covers is flagged, never added as a check. Flag it only when a sibling test in the same layer and test setup already exists, and name that file. A layer the repo doesn't test is a convention, not a gap. If production code would have to change before the assertion can be written, it's a defect.
 
 ## 4. Write the checks
 
@@ -75,9 +73,6 @@ Runbook: <branch> vs <base ref>, <n> checks.
 
 Defects:
 - <what breaks, when>
-
-Missing tests:
-- <behavior> → <assertion>, in <existing test file>
 
 Claude can check:
 - <check the main session should run itself before handing over>
