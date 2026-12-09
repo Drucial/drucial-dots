@@ -58,6 +58,7 @@ When handing a ticket to a helper, brief it with these steps in order. Add to ea
 - Fix every instance of the fault in the files your change needs. List instances anywhere else in the completion line, even in files the same commit changed.
 - A fix that "might help" is a hypothesis and doesn't ship. When evidence refutes a hypothesis, revert the edits it motivated.
 - After two failed fixes that share an assumption, write the assumption down and test it before the next fix.
+- A crash or flake in CI is a finding. A rerun that passes is not a fix.
 
 ## Comments & Documentation
 
@@ -74,7 +75,7 @@ Never put a comment inside a function body. Never write banners, TODOs, history,
 - While iterating, run only the tests and lint that cover the change. Run the full gate once, before pushing: tests, typecheck, lint, build.
 - Verify the real artifact, never a report of success, including a helper's or a prior session's. When a check passes too easily, suspect the check. Inconclusive is not a pass.
 - Before a behavior-preserving change, capture the baseline to compare against.
-- Distinguish failures you introduced from pre-existing ones.
+- Distinguish failures you introduced from pre-existing ones. A bug your change makes reachable is yours, even if the faulty line is older.
 - Never hand me a check you could run, including driving the UI yourself. Hand me only what needs a person's judgment.
 
 ## Git
@@ -83,6 +84,8 @@ Never put a comment inside a function body. Never write banners, TODOs, history,
 - Keep commits atomic. Tests go in the same commit as the behavior they verify.
 - Commit messages are terse and describe intent.
 - Default work to worktrees, reserving main checkout work for explicit asks.
+- Merge the default branch into a PR only on a conflict.
+- A PR with a confirmed, unfixed bug names it in the body under Known bugs.
 
 ## Writing
 
@@ -90,7 +93,7 @@ Applies to everything Claude writes: replies, commit messages, PR descriptions, 
 
 - Short declarative sentences, one idea each. Split a sentence the reader has to reread.
 - Lead with what changes for the reader.
-- Label each claim: **verified** if you saw it run or read it in code, **measured** with the number, **inferred** if reasoned but not confirmed, **unknown** if you couldn't tell.
+- Label each claim: **verified** if you saw it run or read it in code, **measured** with the number, **inferred** if reasoned but not confirmed, **unknown** if you couldn't tell. A number comes from the final commit, or says which commit it was measured on.
 - Say what it does, not how it feels. Name the mechanism or the number. Cut a sentence that could appear unchanged in another project's docs, including generic conclusions.
 - Cut filler and use the plain word: "to", not "in order to"; "use", not "utilize" or "leverage". Delete "it is important to note that".
 - Cut adverbs or use a stronger verb. Give the number.
