@@ -27,7 +27,8 @@ which mirrors `$HOME` (`home/dot_config/hypr` → `~/.config/hypr`).
 | `home/run_onchange_after_*.sh.tmpl` | Install packages (10), render the herdr theme (20), then mise tools and yazi plugins (30). Each re-runs when its rendered text changes, including the hashes of the files it reads |
 | `home/dot_claude/` | Claude Code: global `CLAUDE.md`, skills, agents, hooks, themes, status line; `settings.json` is a `modify_` script |
 | `home/dot_codex/` | Codex: global instructions and custom agents rendered from the Claude files, plus a `modify_` template for shared preferences |
-| `home/dot_agents/skills/` | Codex user skills, linked to the installed Claude skills or adapted where the workflow differs |
+| `home/dot_gemini/` | Antigravity: global instructions and custom subagents rendered from the Claude files, shared formatter and `.env` read-guard hooks, terminal title script, and a `modify_` script for CLI preferences |
+| `home/dot_agents/skills/` | Shared user skills (Codex and Antigravity), linked to the installed Claude skills or adapted where the workflow differs |
 | `home/dot_config/shell/` | Env, aliases and functions shared by bash and zsh; aliases live only here |
 | `home/dot_bashrc`, `home/dot_config/bash/` | Linux: Omarchy's bash defaults, then the shared files and bash-only functions |
 | `home/dot_zshrc`, `home/dot_zprofile` | Macs: zsh setup and Homebrew, then the shared files |
@@ -99,6 +100,14 @@ On macOS, Codex's `workspace-secrets` profile denies sandboxed reads of
 `.env` and `.env.*` under workspace roots. It replaces the standard
 workspace-write default on Macs that use it. Use `/hooks` in Codex to review
 and trust the hook that runs the shared formatter after successful patches.
+
+Antigravity's `~/.gemini/antigravity-cli/settings.json` and
+`~/.gemini/config/hooks.json` are `modify_` scripts, because `agy` rewrites
+them sparsely as you change settings or `/hooks`. They merge only non-default
+preferences (alt-screen mode, notifications, running light, verbosity, tips,
+feedback survey, terminal title script) and the shared formatter and `.env`
+read-guard hooks, keeping machine-local model, trusted workspace, and
+permission entries intact.
 
 herdr-app's keys, settings and layouts are `modify_` scripts, because herdr
 writes to them while it runs. They set only my keys and settings, per OS, on top

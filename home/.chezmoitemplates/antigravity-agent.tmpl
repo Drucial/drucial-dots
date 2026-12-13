@@ -1,0 +1,11 @@
+{{- $parts := splitn "\n---\n" 2 (trimPrefix "---\n" (include (printf "dot_claude/agents/%s.md" .))) -}}
+{{- $metadata := fromYaml $parts._0 -}}
+{{- $tools := list "read_file" "run_command" "manage_task" -}}
+{{- if contains "WebSearch" $metadata.tools -}}
+{{- $tools = append $tools "search_web" -}}
+{{- end -}}
+{{- $frontmatter := dict "name" $metadata.name "description" $metadata.description "tools" $tools "subagent" true "mainAgent" false "model" "inherit" -}}
+{{- $instructions := trim $parts._1 | replace "~/.claude/CLAUDE.md" "~/.gemini/AGENTS.md" | replace "WebFetch" "search_web" -}}
+---
+{{ toYaml $frontmatter }}---
+{{ $instructions }}

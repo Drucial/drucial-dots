@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Antigravity CLI rewrites settings.json sparsely on startup, so merge only non-default keys.
+set -euo pipefail
+
+input=$(cat; printf x)
+input=${input%x}
+[[ $input =~ [^[:space:]] ]] || input="{}"
+
+want=$(cat <<'JSON'
+{
+  "altScreenMode": "always",
+  "notifications": true,
+  "runningLightSpeed": "off",
+  "showFeedbackSurvey": false,
+  "showTips": false,
+  "title": {
+    "command": "~/.gemini/antigravity-cli/title.sh"
+  },
+  "verbosity": "low"
+}
+JSON
+)
+
+merged=$(printf '%s' "$input" | jq --indent 2 --argjson want "$want" '. * $want')
+if [ "$(printf '%s' "$input" | jq -S .)" = "$(printf '%s' "$merged" | jq -S .)" ]; then
+  printf '%s' "$input"
+else
+  printf '%s\n' "$merged"
+fi
