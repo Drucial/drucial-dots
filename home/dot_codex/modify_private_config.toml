@@ -1,0 +1,42 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $config := fromToml .chezmoi.stdin -}}
+{{- $preferences := fromToml `
+model_reasoning_effort = "medium"
+project_doc_fallback_filenames = ["CLAUDE.md"]
+
+[memories]
+generate_memories = false
+use_memories = false
+
+[tui]
+show_tooltips = false
+notifications = true
+status_line = ["project", "git-branch", "model-with-reasoning", "context-used", "five-hour-limit", "weekly-limit"]
+` -}}
+{{- $merged := mergeOverwrite (deepCopy $config) $preferences -}}
+{{- if and (eq .chezmoi.os "darwin")
+    (eq (default "workspace-write" (get $config "sandbox_mode")) "workspace-write")
+    (not (get $config "sandbox_workspace_write"))
+    (has (default ":workspace" (get $config "default_permissions")) (list ":workspace" "workspace-secrets")) -}}
+{{- $permissions := fromToml `
+default_permissions = "workspace-secrets"
+
+[permissions.workspace-secrets]
+extends = ":workspace"
+
+[permissions.workspace-secrets.filesystem]
+glob_scan_max_depth = 6
+
+[permissions.workspace-secrets.filesystem.":workspace_roots"]
+".env" = "deny"
+".env.*" = "deny"
+"**/.env" = "deny"
+"**/.env.*" = "deny"
+` -}}
+{{- $merged = mergeOverwrite (omit $merged "sandbox_mode" "sandbox_workspace_write") $permissions -}}
+{{- end -}}
+{{- if deepEqual $config $merged -}}
+{{ .chezmoi.stdin }}
+{{- else -}}
+{{ toToml $merged }}
+{{- end -}}

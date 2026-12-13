@@ -1,0 +1,8 @@
+{{ include "dot_claude/CLAUDE.md" | replace "everything Claude writes" "everything you write" }}
+
+## Confidential work
+
+- Keep client code in that client's repositories. Keep client data, credentials and database exports out of repositories, transcripts, logs, PRs and issue bodies.
+- Avoid reading `.env` and `.env.*` contents. Check key names or whether a value is set without printing the value.
+- Keep repository content, diffs and logs off paste and snippet services. Treat pushes that trigger a production deploy as deployments.
+- Use `$ship-feature` for the shared shipping workflow and Codex's `/review` for a standalone code review. Keep commit messages and PR descriptions free of agent attribution.

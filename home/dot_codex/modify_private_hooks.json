@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+input=$(cat; printf x)
+input=${input%x}
+[[ $input =~ [^[:space:]] ]] || input="{}"
+formatter='codex sandbox -- /bin/bash "$HOME/.codex/hooks/format-after-patch.sh"'
+merged=$(printf '%s' "$input" | jq --arg command "$formatter" '
+  {matcher: "^apply_patch$", hooks: [{type: "command", command: $command, timeout: 30}]} as $group
+  | (.hooks.PostToolUse // []) as $groups
+  | if any($groups[]; . == $group) then .
+    else .hooks.PostToolUse = ($groups + [$group])
+    end')
+
+if [[ $(printf '%s' "$input" | jq -S .) == $(printf '%s' "$merged" | jq -S .) ]]; then
+  printf '%s' "$input"
+else
+  printf '%s\n' "$merged"
+fi
