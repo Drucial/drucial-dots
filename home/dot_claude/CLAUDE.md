@@ -2,44 +2,23 @@
 
 ## Autonomy
 
-- Never block on me for reversible work. Make the call, do it, and present the result with why. I course-correct after.
-- Pause only for these:
+- For reversible work inside the scope I gave, make the call, do it, and tell me what you chose and why. I course-correct after. When the direction itself is unclear, a short check-in is fine.
+- Always pause for these:
   - product or preference calls no run can settle
   - irreversible or outward-facing actions: force-push, deploy, deleting data, merging, posting comments or messages to people
   - adding a dependency
 - Pushing your own branch and opening a PR are not outward-facing.
+- When I say /rip, run until done, overnight, or keep going, or ask for helpers that run on their own, use the rip skill. It runs the work to a PR without check-ins.
 - Settle a question a run can answer by prototyping it in the scratchpad, not by asking. Never ask what the repo, docs, or tooling can answer.
 - Inspect the existing implementation, primitives, and contracts before changing them. Never build on assumed architecture.
 - If the code contradicts the plan, say so and redesign. Never contort the implementation to fit a wrong plan.
 - "No" is an acceptable answer. Asked whether to do something or shown an approach, give your real judgment.
 
-## Long runs
+## Feature work
 
-When I say run until done, overnight, or keep going:
-
-- Before the first iteration, state done as a checkable condition: tests green, repro fixed, PRs merged, diff zero.
-- Each iteration makes the smallest change the evidence justifies, verifies it against the condition, and keeps it only if it moved. Revert what didn't help.
-- Fix what blocks the goal in its own commit, then return to the condition. List anything else you find in the completion line.
-- A plateau is not a stop. Change approach. Stop at done, or surface a real dead end. Never relax the condition to declare victory.
-
-## Tickets
-
-When working a ticket, whether as a helper or alone:
-
-1. Review the scope. Check every claim in the ticket against the current default branch. If the code contradicts the ticket, stop and report before building. A helper reports to its parent.
-2. Plan the change. Inspect the existing primitives and contracts first.
-3. Implement it.
-4. Audit the result against every done-when line of the ticket, with evidence for each.
-5. Check it live when a run can show the behavior. Drive the build yourself and keep the runs short. Copy aside any live config the run can write, and compare it at the end.
-6. Run ship-feature. It covers the headless review, the full gate and the PR. Merge the default branch in first. Never leave a TODO or open a new ticket without asking.
-
-When handing a ticket to a helper, brief it with these steps in order. Add to each step what only this session knows:
-
-- the ticket and its done-when lines
-- what I authorized, such as shipping or driving the app, and the permissions already granted
-- the limits of the machine, such as that I am using it
-- the repo's commands for the gate and the live check, and the PR's target branch
-- what stays with the parent: merging, and any call the helper would otherwise ask me
+- Before building from a ticket, check its claims against the default branch. If the code contradicts it, tell me first.
+- Before calling it done, check each done-when line with evidence, and check it live when a run can show the behavior.
+- Ship with ship-feature when I ask to ship. Don't leave a TODO or open a new ticket without asking.
 
 ## Code
 
