@@ -12,6 +12,7 @@
 .config/ardia
 .config/rex
 .config/zen-term
+.codex/keybindings.json
 {{ end }}
 .config/nvim/AGENTS.md
 .config/nvim/docs
