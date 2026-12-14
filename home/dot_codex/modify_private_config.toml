@@ -1,6 +1,9 @@
 {{- /* chezmoi:modify-template */ -}}
 {{- $config := fromToml .chezmoi.stdin -}}
 {{- $preferences := fromToml `
+approval_policy = "on-request"
+approvals_reviewer = "auto_review"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 project_doc_fallback_filenames = ["CLAUDE.md"]
 
@@ -9,9 +12,14 @@ generate_memories = false
 use_memories = false
 
 [tui]
+copy_on_select = "always"
+copy_on_select_clear_selection = true
+fullscreen_transcript = true
 show_tooltips = false
 notifications = true
 status_line = ["project", "git-branch", "model-with-reasoning", "context-used", "five-hour-limit", "weekly-limit"]
+status_line_use_colors = false
+terminal_title = ["activity", "thread-name", "project-name"]
 ` -}}
 {{- $merged := mergeOverwrite (deepCopy $config) $preferences -}}
 {{- if and (eq .chezmoi.os "darwin")

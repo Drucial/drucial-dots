@@ -8,6 +8,7 @@ input=${input%x}
 
 want=$(cat <<'JSON'
 {
+  "allowNonWorkspaceAccess": true,
   "altScreenMode": "always",
   "notifications": true,
   "runningLightSpeed": "off",
