@@ -51,6 +51,8 @@ Never put a comment inside a function body. Never write banners, TODOs, history,
 
 ## Verification
 
+- Test pure logic through injected dependencies and deterministic clocks. Keep live-process, network, and UI wiring tests to a small smoke set separated from unit tests.
+- Never add test-only hooks to production code, sleep on real time in tests, or disable test-boundary lint rules inline.
 - While iterating, run only the tests and lint that cover the change. Run the full gate once, before pushing: tests, typecheck, lint, build.
 - Verify the real artifact, never a report of success, including a helper's or a prior session's. When a check passes too easily, suspect the check. Inconclusive is not a pass.
 - Before a behavior-preserving change, capture the baseline to compare against.
