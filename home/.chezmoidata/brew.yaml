@@ -29,6 +29,7 @@ brew:
   casks:
     - 1password
     - 1password-cli
+    - antigravity-cli
     - chatgpt
     - claude
     - cleanshot
