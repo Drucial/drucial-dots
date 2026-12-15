@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Antigravity CLI rewrites settings.json sparsely on startup, so merge only non-default keys.
+# Antigravity CLI rewrites settings.json sparsely on startup, so merge only non-default keys and add shared permissions to the machine's own.
 set -euo pipefail
 
 input=$(cat; printf x)
@@ -11,6 +11,38 @@ want=$(cat <<'JSON'
   "allowNonWorkspaceAccess": true,
   "altScreenMode": "always",
   "notifications": true,
+  "permissions": {
+    "allow": [
+      "command(zen)",
+      "command(gh)",
+      "command(codex)",
+      "command(claude)",
+      "command(git add)",
+      "command(git branch)",
+      "command(git checkout)",
+      "command(git commit)",
+      "command(git diff)",
+      "command(git fetch)",
+      "command(git log)",
+      "command(git merge)",
+      "command(git push)",
+      "command(git rev-list)",
+      "command(git rev-parse)",
+      "command(git show)",
+      "command(git stash)",
+      "command(git status)",
+      "command(git worktree)",
+      "command(rg)",
+      "command(grep)",
+      "command(tree)",
+      "command(shasum)"
+    ],
+    "ask": [
+      "command(git push --force)",
+      "command(git push -f)",
+      "command(gh pr merge)"
+    ]
+  },
   "runningLightSpeed": "off",
   "showFeedbackSurvey": false,
   "showTips": false,
@@ -22,7 +54,14 @@ want=$(cat <<'JSON'
 JSON
 )
 
-merged=$(printf '%s' "$input" | jq --indent 2 --argjson want "$want" '. * $want')
+merged=$(printf '%s' "$input" | jq --indent 2 --argjson want "$want" '
+  def add($new): (. // []) as $old | $old + ($new - $old);
+  (.permissions.allow | add($want.permissions.allow)) as $allow
+  | (.permissions.ask | add($want.permissions.ask)) as $ask
+  | . * $want
+  | .permissions.allow = $allow
+  | .permissions.ask = $ask
+')
 if [ "$(printf '%s' "$input" | jq -S .)" = "$(printf '%s' "$merged" | jq -S .)" ]; then
   printf '%s' "$input"
 else

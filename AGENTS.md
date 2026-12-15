@@ -106,8 +106,9 @@ Antigravity's `~/.gemini/antigravity-cli/settings.json` and
 them sparsely as you change settings or `/hooks`. They merge only non-default
 preferences (alt-screen mode, notifications, running light, verbosity, tips,
 feedback survey, terminal title script) and the shared formatter and `.env`
-read-guard hooks, keeping machine-local model, trusted workspace, and
-permission entries intact.
+read-guard hooks, keeping machine-local model and trusted workspace entries
+intact. Shared permission rules are added to each machine's own, so a rule
+deleted from the script must also be deleted on each machine by hand.
 
 herdr-app's keys, settings and layouts are `modify_` scripts, because herdr
 writes to them while it runs. They set only my keys and settings, per OS, on top
