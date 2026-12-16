@@ -1,0 +1,6 @@
+prefix_rule(pattern=["git", "fetch", "origin"], decision="allow")
+prefix_rule(pattern=["gh", "pr", ["view", "diff", "checks", "list", "status"]], decision="allow")
+prefix_rule(pattern=["gh", ["run", "issue", "workflow", "release"], ["view", "list"]], decision="allow")
+prefix_rule(pattern=["gh", "repo", "view"], decision="allow")
+prefix_rule(pattern=["gh", "label", "list"], decision="allow")
+prefix_rule(pattern=["gh", "search", ["issues", "prs", "repos", "commits", "code"]], decision="allow")
