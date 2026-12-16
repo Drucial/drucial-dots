@@ -53,9 +53,11 @@ opt.shiftround = true
 -- System clipboard
 opt.clipboard = "unnamedplus"
 
--- Omarchy's provider sends yanks over SSH, tmux and herdr to the local clipboard; a local Mac keeps pbcopy.
+-- Omarchy's provider sends yanks over SSH, tmux, herdr and ZenTerm to the local clipboard; a Mac in ZenTerm keeps pbcopy and mirrors them.
 if vim.fn.has("mac") == 0 or vim.env.SSH_TTY or vim.env.SSH_CONNECTION then
   require("config.remote_clipboard").setup()
+elseif vim.env.HC_TERMINAL_ID then
+  require("config.remote_clipboard").mirror_yanks()
 end
 
 -- Vertical context around the cursor. Not 999: a pinned cursor line makes zz,

@@ -44,7 +44,9 @@ function M.setup()
   local in_ssh = vim.env.SSH_TTY ~= nil or vim.env.SSH_CONNECTION ~= nil
   local in_herdr = vim.env.HERDR_PANE_ID ~= nil or ancestor_process_named("herdr")
 
-  if not (in_tmux or in_ssh or in_herdr) then
+  local in_zenterm = vim.env.HC_TERMINAL_ID ~= nil
+
+  if not (in_tmux or in_ssh or in_herdr or in_zenterm) then
     return
   end
 
@@ -153,6 +155,20 @@ function M.setup()
   if vim.g.omarchy_remote_clipboard_sync ~= false then
     vim.opt.clipboard:append("unnamedplus")
   end
+end
+
+-- A ZenTerm pane on another Mac has no SSH variables, and its pbcopy fills that Mac's clipboard.
+function M.mirror_yanks()
+  local emit = require("vim.ui.clipboard.osc52").copy("+")
+
+  vim.api.nvim_create_autocmd("TextYankPost", {
+    group = vim.api.nvim_create_augroup("zenterm_mirror_yanks", { clear = true }),
+    callback = function()
+      if vim.tbl_contains({ "", "+", "*" }, vim.v.event.regname) then
+        emit(vim.v.event.regcontents)
+      end
+    end,
+  })
 end
 
 return M
