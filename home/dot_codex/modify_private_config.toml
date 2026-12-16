@@ -29,9 +29,6 @@ terminal_title = ["activity", "thread-name", "project-name"]
 {{- $permissions := fromToml `
 default_permissions = "workspace-secrets"
 
-[features.network_proxy]
-enabled = true
-
 [permissions.workspace-secrets]
 extends = ":workspace"
 
@@ -43,13 +40,6 @@ glob_scan_max_depth = 6
 ".env.*" = "deny"
 "**/.env" = "deny"
 "**/.env.*" = "deny"
-
-[permissions.workspace-secrets.network]
-enabled = true
-
-[permissions.workspace-secrets.network.domains]
-"github.com" = "allow"
-"api.github.com" = "allow"
 ` -}}
 {{- $merged = mergeOverwrite (omit $merged "sandbox_mode" "sandbox_workspace_write") $permissions -}}
 {{- end -}}
