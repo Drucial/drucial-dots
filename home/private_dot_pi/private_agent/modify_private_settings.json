@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+jq -s '
+  (.[0] // {}) + {
+    defaultProvider: "openai-codex",
+    defaultModel: "gpt-5.6-luna",
+    defaultThinkingLevel: "medium",
+    showHardwareCursor: true,
+    tuiMode: "fullscreen"
+  }
+  | .packages = (reduce ["npm:pi-subagents", "npm:pi-web-access"][] as $pkg (.packages // [];
+      if any(.[]; (if type == "object" then .source else . end) | (. == $pkg or startswith($pkg + "@")))
+      then . else . + [$pkg] end))
+'

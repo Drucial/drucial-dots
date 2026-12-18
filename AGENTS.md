@@ -27,6 +27,7 @@ which mirrors `$HOME` (`home/dot_config/hypr` → `~/.config/hypr`).
 | `home/run_onchange_after_*.sh.tmpl` | Install packages (10), render the herdr theme (20), then mise tools and yazi plugins (30). Each re-runs when its rendered text changes, including the hashes of the files it reads |
 | `home/dot_claude/` | Claude Code: global `CLAUDE.md`, skills, agents, hooks, themes, status line; `settings.json` is a `modify_` script |
 | `home/dot_codex/` | Codex: global instructions and custom agents rendered from the Claude files, plus a `modify_` template for shared preferences |
+| `home/private_dot_pi/private_agent/` | Pi: shared preferences, packages and personal extensions. ZenTerm owns `zenterm.js` and its stamp. Credentials and sessions stay on each machine. |
 | `home/dot_gemini/` | Antigravity: global instructions and custom subagents rendered from the Claude files, shared formatter and `.env` read-guard hooks, terminal title script, and a `modify_` script for CLI preferences |
 | `home/dot_agents/skills/` | Shared user skills (Codex and Antigravity), linked to the installed Claude skills or adapted where the workflow differs |
 | `home/dot_config/shell/` | Env, aliases and functions shared by bash and zsh; aliases live only here |

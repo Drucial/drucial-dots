@@ -15,6 +15,7 @@ brew:
     - mise
     - mole
     - neovim
+    - pi-coding-agent
     - poppler
     - render
     - resvg
