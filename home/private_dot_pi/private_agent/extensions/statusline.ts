@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
 
@@ -10,16 +10,18 @@ function ansi(code: number, value: string) {
 	return `\x1b[${code}m${value}\x1b[0m`;
 }
 
-function git(cwd: string, args: string[]) {
-	try {
-		return execFileSync("git", ["-C", cwd, "--no-optional-locks", ...args], {
-			encoding: "utf8",
-			stdio: ["ignore", "pipe", "ignore"],
-			timeout: 100,
-		}).trim();
-	} catch {
-		return "";
-	}
+function gitAsync(cwd: string, args: string[]): Promise<string | null> {
+	return new Promise(resolve => {
+		execFile(
+			"git",
+			["-C", cwd, "--no-optional-locks", ...args],
+			{ encoding: "utf8", timeout: 1000, maxBuffer: 4 * 1024 * 1024 },
+			(err, stdout) => {
+				if (err) resolve(null);
+				else resolve(stdout.trim());
+			},
+		);
+	});
 }
 
 function formatTokens(value: number) {
@@ -28,13 +30,13 @@ function formatTokens(value: number) {
 	return String(Math.round(value));
 }
 
-function repoPromptline(cwd: string) {
-	const root = git(cwd, ["rev-parse", "--show-toplevel"]);
-	const name = root ? root.split("/").pop() || cwd.split("/").pop() || cwd : cwd.split("/").pop() || cwd;
-	const branch = git(cwd, ["branch", "--show-current"]) || git(cwd, ["rev-parse", "--short", "HEAD"]);
-	if (!root) return ansi(94, `\x1b[1m${name}\x1b[22m`);
+function formatRepoPromptline(cwd: string, root: string | null, status: string | null) {
+	const fallbackName = cwd.split("/").pop() || cwd;
+	const name = root ? root.split("/").pop() || fallbackName : fallbackName;
+	if (!root || status == null) return ansi(94, `\x1b[1m${name}\x1b[22m`);
 
-	const status = git(cwd, ["status", "--porcelain=2", "--branch"]);
+	let branch = "";
+	let oid = "";
 	let staged = 0;
 	let modified = 0;
 	let untracked = 0;
@@ -43,7 +45,11 @@ function repoPromptline(cwd: string) {
 	let ahead = 0;
 	let behind = 0;
 	for (const line of status.split("\n")) {
-		if (line.startsWith("# branch.ab ")) {
+		if (line.startsWith("# branch.head ")) {
+			branch = line.slice("# branch.head ".length).trim();
+		} else if (line.startsWith("# branch.oid ")) {
+			oid = line.slice("# branch.oid ".length).trim();
+		} else if (line.startsWith("# branch.ab ")) {
 			const [, a, b] = line.match(/^# branch\.ab \+?(\d+) -?(\d+)/) || [];
 			ahead = Number(a || 0);
 			behind = Number(b || 0);
@@ -60,6 +66,9 @@ function repoPromptline(cwd: string) {
 			untracked++;
 		}
 	}
+	if (branch === "(detached)") {
+		branch = oid && oid !== "(initial)" ? oid.slice(0, 7) : "";
+	}
 	const changes = [
 		ahead && ansi(34, `⇡${ahead}`),
 		behind && ansi(31, `⇣${behind}`),
@@ -71,8 +80,8 @@ function repoPromptline(cwd: string) {
 	].filter(Boolean).join(" ");
 	return [
 		ansi(94, `\x1b[1m${name}\x1b[22m`),
-		ansi(92, ""),
-		ansi(34, branch),
+		branch && ansi(92, ""),
+		branch && ansi(34, branch),
 		changes,
 	].filter(Boolean).join(" ");
 }
@@ -117,31 +126,83 @@ function rateLimits(headers: Record<string, string>) {
 	return "";
 }
 
+const GIT_REFRESH_MS = 3000;
+
 export default function statusline(pi: ExtensionAPI) {
 	let limits = "";
 	let requestRender: (() => void) | undefined;
+	let triggerGitRefresh: ((force?: boolean) => void) | undefined;
+
 	pi.on("after_provider_response", event => {
 		limits = rateLimits(event.headers);
 		requestRender?.();
+	});
+
+	pi.on("turn_end", () => {
+		triggerGitRefresh?.(true);
 	});
 
 	pi.on("session_start", (_, ctx) => {
 		if (ctx.mode !== "tui" || !ctx.hasUI) return;
 		ctx.ui.setFooter((tui, theme, footerData) => {
 			requestRender = () => tui.requestRender();
-			const unsubscribe = footerData.onBranchChange(() => tui.requestRender());
+
+			let disposed = false;
+			let inFlight = false;
+			let lastRefreshAt = 0;
+			let rootCwd = "";
+			let cachedRoot: string | null = null;
+			let cachedLeft = formatRepoPromptline(ctx.cwd, null, null);
+
+			const refreshGit = (force = false) => {
+				if (disposed || inFlight) return;
+				const cwd = ctx.cwd;
+				const now = Date.now();
+				if (!force && cwd === rootCwd && now - lastRefreshAt < GIT_REFRESH_MS) return;
+
+				inFlight = true;
+				void (async () => {
+					try {
+						if (cwd !== rootCwd) {
+							cachedRoot = await gitAsync(cwd, ["rev-parse", "--show-toplevel"]);
+							rootCwd = cwd;
+						}
+						const status = cachedRoot
+							? await gitAsync(cwd, ["status", "--porcelain=2", "--branch"])
+							: null;
+						const nextLeft = formatRepoPromptline(cwd, cachedRoot, status);
+						if (!disposed && nextLeft !== cachedLeft) {
+							cachedLeft = nextLeft;
+							tui.requestRender();
+						}
+					} finally {
+						inFlight = false;
+						lastRefreshAt = Date.now();
+					}
+				})();
+			};
+
+			triggerGitRefresh = refreshGit;
+			refreshGit(true);
+			const unsubscribe = footerData.onBranchChange(() => {
+				refreshGit(true);
+				tui.requestRender();
+			});
 			return {
 				dispose() {
+					disposed = true;
 					unsubscribe();
 					requestRender = undefined;
+					triggerGitRefresh = undefined;
 				},
 				invalidate() {},
 				render(width: number) {
+					refreshGit(false);
 					const usage = ctx.getContextUsage();
 					const model = ctx.model?.name || ctx.model?.id || "no-model";
 					const effort = ctx.thinkingLevel || "off";
 					const effortLabel = effort[0].toUpperCase() + effort.slice(1);
-					const left = repoPromptline(ctx.cwd);
+					const left = cachedLeft;
 					const modeValue = [...footerData.getExtensionStatuses().entries()]
 						.find(([key]) => key === "workflow-mode")?.[1] ?? "AUTO";
 					const modeText = modeValue.replace(/\x1b\[[0-9;]*m/g, "").trim().toLowerCase();
