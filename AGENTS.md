@@ -24,7 +24,7 @@ which mirrors `$HOME` (`home/dot_config/hypr` → `~/.config/hypr`).
 | `home/.chezmoidata/omarchy.yaml` | Omarchy packages and web apps to install |
 | `home/private_dot_local/share/icons/...` | Web app icons |
 | `home/.chezmoidata/brew.yaml` | Homebrew formulae and casks for the Macs |
-| `home/run_onchange_after_*.sh.tmpl` | Install packages (10), render the herdr theme (20), then mise tools and yazi plugins (30). Each re-runs when its rendered text changes, including the hashes of the files it reads |
+| `home/run_onchange_after_*.sh.tmpl` | Install packages (10), render the herdr theme (20), then mise tools, zen tools and yazi plugins (30). Each re-runs when its rendered text changes, including the hashes of the files it reads |
 | `home/dot_claude/` | Claude Code: global `CLAUDE.md`, skills, agents, hooks, themes, status line; `settings.json` is a `modify_` script |
 | `home/dot_codex/` | Codex: global instructions and custom agents rendered from the Claude files, plus a `modify_` template for shared preferences |
 | `home/private_dot_pi/private_agent/` | Pi: shared preferences, packages and personal extensions. ZenTerm owns `zenterm.js` and its stamp. Credentials and sessions stay on each machine. |
@@ -142,6 +142,8 @@ plugin versions.
   then `chezmoi apply`.
 - **Mac package:** add it to `formulae` or `casks` in `home/.chezmoidata/brew.yaml`,
   then `chezmoi apply`.
+- **Zen tool:** add its name to the list in `home/run_onchange_after_30-zen-tools.sh`.
+  It installs only when missing. To upgrade one, run its `install.sh` again.
 - **Web app:** add `name`, `url` and `icon` to `webapps` in the same file, and
   put a 256px PNG named `<icon>.png` in
   `home/private_dot_local/share/icons/hicolor/256x256/apps/`.
