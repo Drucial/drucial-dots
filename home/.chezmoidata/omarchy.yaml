@@ -1,11 +1,13 @@
 omarchy:
   packages:
+    - antigravity-cli
     - atuin
     - bash-preexec
     - claude-desktop
     - ghostty
     - herdr-app
     - lsof
+    - openai-codex
     - openai-codex-desktop
     - spotify
     - yazi
