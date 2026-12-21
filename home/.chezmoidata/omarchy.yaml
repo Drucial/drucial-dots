@@ -5,10 +5,12 @@ omarchy:
     - bash-preexec
     - claude-desktop
     - ghostty
+    - grok-cli
     - herdr-app
     - lsof
     - openai-codex
     - openai-codex-desktop
+    - pi-coding-agent
     - spotify
     - yazi
     - 7zip
