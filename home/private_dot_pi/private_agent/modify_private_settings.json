@@ -12,4 +12,6 @@ jq -s '
   | .packages = (reduce ["npm:pi-subagents", "npm:pi-web-access"][] as $pkg (.packages // [];
       if any(.[]; (if type == "object" then .source else . end) | (. == $pkg or startswith($pkg + "@")))
       then . else . + [$pkg] end))
+  | "-extensions/omarchy/extensions/web-search.ts" as $off
+  | .extensions = ((.extensions // []) | if index([$off]) then . else . + [$off] end)
 '
