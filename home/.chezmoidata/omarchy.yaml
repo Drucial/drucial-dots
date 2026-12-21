@@ -11,6 +11,7 @@ omarchy:
     - openai-codex
     - openai-codex-desktop
     - pi-coding-agent
+    - slack-desktop
     - spotify
     - yazi
     - 7zip
