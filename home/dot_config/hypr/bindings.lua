@@ -9,7 +9,7 @@ o.rebind("SUPER + SHIFT + CTRL + A", "Claude", { launch = "claude-desktop", focu
 o.bind("SUPER + SHIFT + L", "Linear", "omarchy-launch-or-focus-webapp 'chrome-linear.app__-Default' https://linear.app")
 o.rebind("SUPER + SHIFT + D", "Discord", "omarchy-launch-or-focus-webapp 'chrome-discord.com__channels_@me-Default' https://discord.com/channels/@me")
 o.rebind("SUPER + SHIFT + X", "X", "omarchy-launch-or-focus-webapp 'chrome-x.com__-Default' https://x.com/")
-o.rebind("SUPER + SHIFT + S", "Spotify", { omarchy = "spotify" })
+o.rebind("SUPER + SHIFT + S", "Slack", { launch = "slack", focus = "^slack$" })
 o.rebind("SUPER + SHIFT + E", "Superhuman", "omarchy-launch-or-focus-webapp 'chrome-mail.superhuman.com__-Default' https://mail.superhuman.com")
 o.rebind("SUPER + SHIFT + C", "Notion Calendar", "omarchy-launch-or-focus-webapp 'chrome-calendar.notion.so__-Default' https://calendar.notion.so")
 o.rebind("SUPER + SHIFT + Y", "YouTube", "omarchy-launch-or-focus-webapp 'chrome-youtube.com__-Default' https://youtube.com/")
