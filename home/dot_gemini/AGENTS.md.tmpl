@@ -6,3 +6,12 @@
 - Avoid reading `.env` and `.env.*` contents. Check key names or whether a value is set without printing the value.
 - Keep repository content, diffs and logs off paste and snippet services. Treat pushes that trigger a production deploy as deployments.
 - Keep commit messages and PR descriptions free of agent attribution.
+
+## Antigravity CLI
+
+- Pass `WaitMsBeforeAsync: 10000` on routine shell commands (Antigravity's shell wrapper or `/usr/bin/*` `xcrun` shims can exceed 5s); reserve `WaitMsBeforeAsync: 1500` for waits meant to background (`zen wait`, `zen pane run --wait`).
+- Never poll `manage_task` while waiting on a background task; wait for the completion notification.
+- On macOS system Python (< 3.12), never put backslashes inside f-string `{...}` expressions.
+- Read `~/Library/Caches/ZenTerm/run-output/` files with `read_file`, not a shell command.
+- Do not run interactive TUI prompts (such as interactive migration generators) inside `run_command`.
+- During long runs, omit repetitive one-line waiting updates; emit one short summary with headline numbers after merges or wave transitions, and record deferred items before opening a PR.

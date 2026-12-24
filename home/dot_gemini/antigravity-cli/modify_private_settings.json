@@ -43,6 +43,7 @@ want=$(cat <<'JSON'
       "command(gh pr merge)"
     ]
   },
+  "queuedMessages": "send-immediately",
   "runningLightSpeed": "off",
   "showFeedbackSurvey": false,
   "showTips": false,
@@ -54,9 +55,31 @@ want=$(cat <<'JSON'
 JSON
 )
 
-merged=$(printf '%s' "$input" | jq --indent 2 --argjson want "$want" '
+dynamic_allow=(
+  "write_file($HOME/.zenterm/worktrees)"
+  "write_file($HOME/.local/state/mise)"
+  "read_file($HOME/.config/gh/config.yml)"
+  "read_file($HOME/.codex/config.toml)"
+)
+if [ "$(uname -s)" = "Darwin" ]; then
+  dynamic_allow+=(
+    "write_file($HOME/Library/org.swift.swiftpm)"
+    "read_file($HOME/Library/Caches/ZenTerm/run-output)"
+  )
+fi
+if [ -d "$HOME/Dev" ]; then
+  for git_dir in "$HOME/Dev"/*/.git; do
+    if [ -d "$git_dir/worktrees" ]; then
+      resolved=$(cd "$git_dir" && pwd -P)
+      dynamic_allow+=("write_file($resolved)")
+    fi
+  done
+fi
+extra_allow=$(printf '%s\n' "${dynamic_allow[@]}" | jq -R . | jq -s .)
+
+merged=$(printf '%s' "$input" | jq --indent 2 --argjson want "$want" --argjson extra "$extra_allow" '
   def add($new): (. // []) as $old | $old + ($new - $old);
-  (.permissions.allow | add($want.permissions.allow)) as $allow
+  (.permissions.allow | add($want.permissions.allow + $extra)) as $allow
   | (.permissions.ask | add($want.permissions.ask)) as $ask
   | . * $want
   | .permissions.allow = $allow

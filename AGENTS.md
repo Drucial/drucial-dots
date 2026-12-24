@@ -105,8 +105,8 @@ and trust the hook that runs the shared formatter after successful patches.
 Antigravity's `~/.gemini/antigravity-cli/settings.json` and
 `~/.gemini/config/hooks.json` are `modify_` scripts, because `agy` rewrites
 them sparsely as you change settings or `/hooks`. They merge only non-default
-preferences (alt-screen mode, notifications, running light, verbosity, tips,
-feedback survey, terminal title script) and the shared formatter and `.env`
+preferences (alt-screen mode, notifications, queued messages, running light,
+verbosity, tips, feedback survey, terminal title script) and the shared formatter and `.env`
 read-guard hooks, keeping machine-local model and trusted workspace entries
 intact. Shared permission rules are added to each machine's own, so a rule
 deleted from the script must also be deleted on each machine by hand.

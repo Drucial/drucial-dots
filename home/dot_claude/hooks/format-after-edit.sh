@@ -42,18 +42,19 @@ format_one() {
     d=$(pkg_dir "$(dirname "$file")" "$root")
     [ -z "$d" ] && return 0
     has_prettier "$d" || has_prettier "$root" || return 0
-    # Direct binary first: `pnpm exec` costs ~1s of startup per edit.
     for bin in "$d/node_modules/.bin/prettier" "$root/node_modules/.bin/prettier"; do
       [ -x "$bin" ] && { (cd "$d" && run "$bin" --write --log-level warn "$file") >/dev/null 2>&1; return 0; }
     done
-    (cd "$d" && run pnpm exec prettier --write --log-level warn "$file") >/dev/null 2>&1
     ;;
   go)
     command -v gofmt >/dev/null 2>&1 && run gofmt -w "$file" >/dev/null 2>&1
     ;;
   swift)
+    xcode_sf="/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-format"
     if command -v swift-format >/dev/null 2>&1; then
       run swift-format format --in-place "$file" >/dev/null 2>&1
+    elif [ -x "$xcode_sf" ]; then
+      run "$xcode_sf" format --in-place "$file" >/dev/null 2>&1
     elif command -v swift >/dev/null 2>&1; then
       run swift format --in-place "$file" >/dev/null 2>&1
     fi
