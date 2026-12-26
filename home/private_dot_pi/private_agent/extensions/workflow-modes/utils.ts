@@ -67,12 +67,22 @@ function stripEnvironmentAssignments(command: string): string {
 	return command.replace(/^(?:[A-Za-z_][A-Za-z0-9_]*=(?:'[^']*'|"[^"]*"|[^\s]+)\s+)+/, "");
 }
 
+// Mask only a literal first pattern, never a flag value, shell expansion or nested script.
+// If any shell syntax remains outside this small grammar, scan the original command.
+function withoutSearchPatterns(command: string): string {
+	const search = /(^|&&|\|\||[;|])([ \t]*(?:rg|grep)(?:[ \t]+-[inwFxHEs]+)*[ \t]+)(?:'(?!-)[^'\n]*'|"(?!-)[^"$`\\\n]*")(?=[ \t;|&]|$)/g;
+	const masked = command.replace(search, "$1$2PATTERN");
+	if (masked === command || masked.includes("--pre") || /[^a-zA-Z0-9_./:@%+,= \t;|&-]/.test(masked)) return command;
+	return masked;
+}
+
 /**
  * Conservative by design. Unknown shell forms are treated as mutating instead
  * of trying to parse the full shell grammar.
  */
 export function isReadOnlyBash(command: string): boolean {
 	if (!command.trim()) return true;
+	command = withoutSearchPatterns(command);
 	if (HIGH_RISK_BASH.some((pattern) => pattern.test(command))) return false;
 	if (READ_ONLY_FORBIDDEN_BASH.some((pattern) => pattern.test(command))) return false;
 
@@ -85,6 +95,7 @@ export function isReadOnlyBash(command: string): boolean {
 }
 
 export function isHighRiskBash(command: string): boolean {
+	command = withoutSearchPatterns(command);
 	if (HIGH_RISK_BASH.some((pattern) => pattern.test(command))) return true;
 
 	const appearsToWrite = /\b(write|edit|cp|mv|touch|tee|install|push|commit|apply|patch)\b|(^|[^<])>(?!>)/i.test(command);
