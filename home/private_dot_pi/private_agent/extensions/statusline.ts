@@ -1,4 +1,8 @@
 import { execFile } from "node:child_process";
+import { mkdir, readFile, rename, stat, unlink, writeFile } from "node:fs/promises";
+import { homedir } from "node:os";
+import { join } from "node:path";
+import { promisify } from "node:util";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
 
@@ -126,89 +130,167 @@ function rateLimits(headers: Record<string, string>) {
 	return "";
 }
 
-const GIT_REFRESH_MS = 3000;
+const USAGE_TTL = 5 * 60_000;
+const run = promisify(execFile);
+
+async function codexUsage() {
+	const dir = join(homedir(), "Library", "Caches", "pi-statusline");
+	const cache = join(dir, "codex.txt");
+	const lock = cache + ".lock";
+	await mkdir(dir, { recursive: true, mode: 0o700 });
+
+	// Only one Pi session fetches usage. Recover if it exited mid-fetch.
+	const readFresh = async () => {
+		const info = await stat(cache).catch(() => null);
+		if (!info || Date.now() - info.mtimeMs >= USAGE_TTL) return;
+		const value = await readFile(cache, "utf8");
+		if (/^(?:(?:5h|7d) \d+%(?: · )?){0,2}$/.test(value)) return value;
+	};
+	const cached = await readFresh();
+	if (cached !== undefined) return cached;
+	const pending = await stat(lock).catch(() => null);
+	if (pending && Date.now() - pending.mtimeMs > 30_000) await unlink(lock);
+	await writeFile(lock, "", { flag: "wx", mode: 0o600 });
+	try {
+		const latest = await readFresh();
+		if (latest !== undefined) {
+			await unlink(lock);
+			return latest;
+		}
+		let limits = "";
+		try {
+			const { stdout } = await run("codexbar", [
+				"usage", "--provider", "codex", "--source", "oauth", "--json-only", "--json", "--no-credits",
+			], { timeout: 10_000 });
+			const usage = JSON.parse(stdout)[0]?.usage;
+			limits = [usage?.primary, usage?.secondary].map(window => {
+				if (!Number.isFinite(window?.usedPercent)) return "";
+				const label = window.windowMinutes === 300 ? "5h" : window.windowMinutes === 10080 ? "7d" : "";
+				return label && `${label} ${Math.round(window.usedPercent)}%`;
+			}).filter(Boolean).join(" · ");
+		} catch {
+			// Cache failures too so a missing CLI or expired login doesn't cause a retry storm.
+		}
+		await writeFile(lock, limits);
+		await rename(lock, cache);
+		return limits;
+	} catch (error) {
+		await unlink(lock).catch(() => {});
+		throw error;
+	}
+}
 
 export default function statusline(pi: ExtensionAPI) {
 	let limits = "";
 	let requestRender: (() => void) | undefined;
-	let triggerGitRefresh: ((force?: boolean) => void) | undefined;
+	let triggerGitRefresh: (() => void) | undefined;
+	let refreshUsage: (() => void) | undefined;
 
 	pi.on("after_provider_response", event => {
-		limits = rateLimits(event.headers);
-		requestRender?.();
+		const next = rateLimits(event.headers);
+		if (next !== limits) {
+			limits = next;
+			requestRender?.();
+		}
 	});
 
-	pi.on("turn_end", () => {
-		triggerGitRefresh?.(true);
+	pi.on("model_select", () => {
+		limits = "";
+		refreshUsage?.();
 	});
+	pi.on("agent_start", () => {
+		triggerGitRefresh?.();
+		refreshUsage?.();
+	});
+	pi.on("turn_end", () => refreshUsage?.());
+	pi.on("agent_settled", () => triggerGitRefresh?.());
 
 	pi.on("session_start", (_, ctx) => {
+		limits = "";
 		if (ctx.mode !== "tui" || !ctx.hasUI) return;
 		ctx.ui.setFooter((tui, theme, footerData) => {
 			requestRender = () => tui.requestRender();
 
 			let disposed = false;
+			let codexLimits = "";
+			let nextCheck = 0;
+			refreshUsage = () => {
+				if (process.platform !== "darwin" || ctx.model?.provider !== "openai-codex" || Date.now() < nextCheck) return;
+				nextCheck = Infinity;
+				void codexUsage().then(value => {
+					nextCheck = Date.now() + 30_000;
+					if (!disposed && value !== codexLimits) {
+						codexLimits = value;
+						tui.requestRender();
+					}
+				}).catch(() => { nextCheck = Date.now() + 5000; });
+			};
+			refreshUsage();
+
 			let inFlight = false;
-			let lastRefreshAt = 0;
+			let pending = false;
 			let rootCwd = "";
 			let cachedRoot: string | null = null;
 			let cachedLeft = formatRepoPromptline(ctx.cwd, null, null);
 
-			const refreshGit = (force = false) => {
-				if (disposed || inFlight) return;
-				const cwd = ctx.cwd;
-				const now = Date.now();
-				if (!force && cwd === rootCwd && now - lastRefreshAt < GIT_REFRESH_MS) return;
-
+			const refreshGit = async () => {
+				if (disposed) return;
+				if (inFlight) {
+					pending = true;
+					return;
+				}
 				inFlight = true;
-				void (async () => {
-					try {
-						if (cwd !== rootCwd) {
-							cachedRoot = await gitAsync(cwd, ["rev-parse", "--show-toplevel"]);
-							rootCwd = cwd;
-						}
-						const status = cachedRoot
-							? await gitAsync(cwd, ["status", "--porcelain=2", "--branch"])
-							: null;
-						const nextLeft = formatRepoPromptline(cwd, cachedRoot, status);
-						if (!disposed && nextLeft !== cachedLeft) {
-							cachedLeft = nextLeft;
-							tui.requestRender();
-						}
-					} finally {
-						inFlight = false;
-						lastRefreshAt = Date.now();
+				do {
+					pending = false;
+					const cwd = ctx.cwd;
+					if (cwd !== rootCwd || !cachedRoot) {
+						cachedRoot = await gitAsync(cwd, ["rev-parse", "--show-toplevel"]);
+						rootCwd = cwd;
 					}
-				})();
+					const status = cachedRoot
+						? await gitAsync(cwd, ["status", "--porcelain=2", "--branch"])
+						: null;
+					const nextLeft = formatRepoPromptline(cwd, cachedRoot, status);
+					if (!disposed && nextLeft !== cachedLeft) {
+						cachedLeft = nextLeft;
+						tui.requestRender();
+					}
+				} while (pending && !disposed);
+				inFlight = false;
 			};
 
-			triggerGitRefresh = refreshGit;
-			refreshGit(true);
-			const unsubscribe = footerData.onBranchChange(() => {
-				refreshGit(true);
-				tui.requestRender();
-			});
+			triggerGitRefresh = () => void refreshGit();
+			triggerGitRefresh();
+			const unsubscribe = footerData.onBranchChange(triggerGitRefresh);
+			let lastLeaf: string | null | undefined;
+			let lastModel: typeof ctx.model;
+			let usage: ReturnType<typeof ctx.getContextUsage>;
+			let title = "";
 			return {
 				dispose() {
 					disposed = true;
 					unsubscribe();
 					requestRender = undefined;
 					triggerGitRefresh = undefined;
+					refreshUsage = undefined;
 				},
 				invalidate() {},
 				render(width: number) {
-					refreshGit(false);
-					const usage = ctx.getContextUsage();
+					const leaf = ctx.sessionManager.getLeafId();
+					if (leaf !== lastLeaf || lastModel !== ctx.model) {
+						lastLeaf = leaf;
+						lastModel = ctx.model;
+						usage = ctx.getContextUsage();
+						title = ctx.sessionManager.getSessionName() || "";
+					}
 					const model = ctx.model?.name || ctx.model?.id || "no-model";
 					const effort = ctx.thinkingLevel || "off";
 					const effortLabel = effort[0].toUpperCase() + effort.slice(1);
 					const left = cachedLeft;
-					const modeValue = [...footerData.getExtensionStatuses().entries()]
-						.find(([key]) => key === "workflow-mode")?.[1] ?? "AUTO";
+					const modeValue = footerData.getExtensionStatuses().get("workflow-mode") ?? "AUTO";
 					const modeText = modeValue.replace(/\x1b\[[0-9;]*m/g, "").trim().toLowerCase();
 					const modeLabel = modeText[0].toUpperCase() + modeText.slice(1);
 					const modeColor = modeText.startsWith("plan") ? 93 : modeText === "manual" ? 95 : 92;
-					const title = ctx.sessionManager.getSessionName() || "";
 					const right = theme.fg("dim", `${model} · ${effortLabel}`);
 					const firstPad = " ".repeat(Math.max(1, width - visibleWidth(left) - visibleWidth(right)));
 
@@ -225,12 +307,15 @@ export default function statusline(pi: ExtensionAPI) {
 					const secondLeft = title
 						? `${mode} ${theme.fg("dim", "·")} ${theme.fg("dim", title)}`
 						: mode;
-					const rightDetails = [context, limits || exposedLimits].filter(Boolean).join(" · ");
+					const bar = ctx.model?.provider === "openai-codex" ? codexLimits : "";
+					const rightDetails = [context, bar || limits || exposedLimits].filter(Boolean).join(" · ");
 					const secondRight = theme.fg("dim", rightDetails);
-					const secondPad = " ".repeat(Math.max(1, width - visibleWidth(secondLeft) - visibleWidth(secondRight)));
+					const available = width - visibleWidth(secondRight) - 1;
+					const label = available >= visibleWidth(mode) ? truncateToWidth(secondLeft, available) : mode;
+					const secondPad = " ".repeat(Math.max(1, width - visibleWidth(label) - visibleWidth(secondRight)));
 					return [
 						truncateToWidth(left + firstPad + right, width),
-						truncateToWidth(secondLeft + secondPad + secondRight, width),
+						truncateToWidth(label + secondPad + secondRight, width),
 					];
 				},
 			};
