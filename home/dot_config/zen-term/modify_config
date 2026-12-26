@@ -33,6 +33,16 @@ keybind = resize_left=cmd+ctrl+h
 keybind = resize_right=cmd+ctrl+l
 keybind = resize_up=cmd+ctrl+k
 keybind = search_selection=none
+keybind = select_machine_0=cmd+opt+1
+keybind = select_machine_1=cmd+opt+2
+keybind = select_machine_2=cmd+opt+3
+keybind = select_machine_3=cmd+opt+4
+keybind = select_machine_4=cmd+opt+5
+keybind = select_machine_5=cmd+opt+6
+keybind = select_machine_6=cmd+opt+7
+keybind = select_machine_7=cmd+opt+8
+keybind = select_machine_8=cmd+opt+9
+keybind = select_machine_9=cmd+opt+0
 keybind = toggle_focus_mode=cmd+enter
 window-chrome = true
 cursor-thickness = 3
