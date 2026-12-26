@@ -25,6 +25,7 @@ Work silently between steps. Speak only when a step needs the user or produces a
    claude -p "/code-review [level] <branch>" --output-format json --permission-mode auto --disallowedTools "$NO_WRITES"
    ```
 
+   - Run one local review per PR. After fixing its findings, rerun the checks, not the review, unless the user asks for another.
    - Never pass `--comment`, `--fix`, `--continue`, `--resume` or `--fork-session`, and never trim the denylist.
    - Read `result` and `permission_denials`. A run denied the diff didn't review it. Report that and offer a rerun.
    - Afterwards, confirm the branch and working tree are unchanged.

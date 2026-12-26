@@ -64,7 +64,7 @@ Use helpers when the user asks for them, or when the work splits into parts that
    - the limits of the machine, such as that the user is using it
    - the repo's commands for the gate and the live check, and the PR's target branch
    - what stays with you: merging, and any call it would otherwise ask the user
-3. **Run them.** Answer their questions that fall inside the scope you gave. Park product calls for the user. Don't redo a helper's work while it runs.
+3. **Run them.** Start every part that doesn't depend on another right away, and never hold one for an unrelated wait. Answer their questions that fall inside the scope you gave. Park product calls for the user. Don't redo a helper's work while it runs.
 4. **Verify them.** A helper's report is a claim. Read each PR's diff and rerun its done check yourself before you count it.
 5. **Close them** once you have their results, then hand back one table:
 
