@@ -1,0 +1,6 @@
+[".claude/skills/design-taste-frontend"]
+type = "archive"
+url = "https://github.com/Leonxlnx/taste-skill/releases/download/v2.6.0/design-taste-frontend-2.6.0.zip"
+checksum.sha256 = "9b7262eb51a2d6c08e924ccf037743f3dc72870dd9405ddf4d73c56a29e67c02"
+stripComponents = 1
+exact = true

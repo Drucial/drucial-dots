@@ -33,6 +33,7 @@ which mirrors `$HOME` (`home/dot_config/hypr` → `~/.config/hypr`).
 | `home/dot_config/shell/` | Env, aliases and functions shared by bash and zsh; aliases live only here |
 | `home/dot_bashrc`, `home/dot_config/bash/` | Linux: Omarchy's bash defaults, then the shared files and bash-only functions |
 | `home/dot_zshrc`, `home/dot_zprofile` | Macs: zsh setup and Homebrew, then the shared files |
+| `home/.chezmoiexternal.toml` | Third-party skills downloaded from pinned releases, each checked against its SHA-256 |
 | `home/.chezmoiignore` | Paths skipped per OS |
 | `home/.chezmoi.toml.tmpl` | Per-machine chezmoi config, generated on `init` |
 
@@ -144,6 +145,10 @@ plugin versions.
   then `chezmoi apply`.
 - **Zen tool:** add its name to the list in `home/run_onchange_after_30-zen-tools.sh`.
   It installs only when missing. To upgrade one, run its `install.sh` again.
+- **Third-party skill:** add its release archive and SHA-256 to
+  `home/.chezmoiexternal.toml` under `.claude/skills/<name>`, and link it for the
+  other agents with `home/dot_agents/skills/symlink_<name>`. To upgrade one,
+  change its URL and checksum together.
 - **Web app:** add `name`, `url` and `icon` to `webapps` in the same file, and
   put a 256px PNG named `<icon>.png` in
   `home/private_dot_local/share/icons/hicolor/256x256/apps/`.
