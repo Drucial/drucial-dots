@@ -123,7 +123,8 @@ script keeps whatever hook entry ZenTerm wrote. Omarchy's `shell.json` too:
 its `modify_` script sets only the bar layout, keeping each machine's tray pins
 and hidden icons, so a layout changed on the bar must be copied into the script
 by hand. ZenTerm's `config` too: its `modify_` script sets my floats, keybinds
-and settings, keeping each machine's theme, translucency and ssh hosts, so a
+and settings on the Macs, and my theme, accent and keybinds on Omarchy. It keeps
+each machine's translucency and ssh hosts, and each Mac's theme, so a
 float or setting changed in ZenTerm must be copied into the script by hand.
 Ardia's `config.json`, macOS only, is a plain file: Ardia reads it but never writes it, so a
 setting changed in Ardia's Settings must be copied in by hand (`ardia config set`),

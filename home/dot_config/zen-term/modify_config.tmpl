@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
-# ZenTerm's Settings rewrite this file, so only these lines are enforced; theme, translucency and ssh hosts stay per machine.
+# ZenTerm's Settings rewrite this file, so only these lines are enforced; translucency and ssh hosts stay per machine, and so does a Mac's theme.
 set -euo pipefail
+{{- if eq .chezmoi.os "darwin" }}
 managed='float|keybind|window-chrome|cursor-thickness|hide-toolbar-buttons|reduce-motion|tab-inherit-cwd|bottom-drawer-fraction'
+{{- else }}
+managed='theme|accent-color|keybind'
+{{- end }}
 grep -vE "^[[:space:]]*((${managed})[[:space:]]*=|$)" || true
 cat <<'CONFIG'
+{{- if eq .chezmoi.os "darwin" }}
 float = order:1 title:Nvim key:cmd+e icon:neovim command:nvim persist:dir
 float = order:2 title:Lazygit key:cmd+g icon:git command:lazygit height:0.78 git:true persist:dir
 float = order:3 title:"Zen Linear" key:cmd+l icon:linear command:zen-linear persist:window
@@ -32,4 +37,12 @@ cursor-thickness = 3
 reduce-motion = off
 tab-inherit-cwd = true
 hide-toolbar-buttons = new-tab,bottom-drawer,right-drawer,scratch
+{{- else }}
+theme = zen-ink
+accent-color = green
+keybind = nav_left=ctrl+h
+keybind = nav_down=ctrl+j
+keybind = nav_up=ctrl+k
+keybind = nav_right=ctrl+l
+{{- end }}
 CONFIG
