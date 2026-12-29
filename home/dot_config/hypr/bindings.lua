@@ -3,8 +3,8 @@ o.rebind("SUPER + CTRL + RIGHT", "Next workspace", hl.dsp.focus({ workspace = "m
 
 o.rebind("SUPER + CTRL + RETURN", "Herdr", { launch = "herdr-app", focus = "^herdr-app$" })
 o.bind("SUPER + SHIFT + K", "ZenTerm", { launch = "zenterm-dev", focus = "^dev.zenterm.Linux$" })
-o.rebind("SUPER + SHIFT + RETURN", "Browser", "omarchy-launch-or-focus '^chromium$' omarchy-launch-browser")
-o.rebind("SUPER + SHIFT + B", "Browser", "omarchy-launch-or-focus '^chromium$' omarchy-launch-browser")
+o.rebind("SUPER + SHIFT + RETURN", "Browser", "omarchy-launch-or-focus '^(google-chrome|chromium)$' omarchy-launch-browser")
+o.rebind("SUPER + SHIFT + B", "Browser", "omarchy-launch-or-focus '^(google-chrome|chromium)$' omarchy-launch-browser")
 o.rebind("SUPER + SHIFT + A", "ChatGPT", { launch = "chatgpt", focus = "^chatgpt$" })
 o.rebind("SUPER + SHIFT + CTRL + A", "Claude", { launch = "claude-desktop", focus = "^com.anthropic.Claude$" })
 o.bind("SUPER + SHIFT + L", "Linear", "omarchy-launch-or-focus-webapp '^chrome-linear\\.app__.*' https://linear.app")
