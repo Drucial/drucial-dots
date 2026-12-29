@@ -15,6 +15,7 @@ require("default.hypr.toggles")
 
 o.window("com\\.mitchellh\\.ghostty", { workspace = "1" })
 o.window("herdr-app", { workspace = "1" })
+o.window("dev\\.zenterm\\.Linux", { workspace = "1" })
 o.window("chromium", { workspace = "2" })
 o.window("com\\.anthropic\\.Claude", { workspace = "3" })
 o.window("chatgpt", { workspace = "3" })

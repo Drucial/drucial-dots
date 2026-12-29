@@ -2,6 +2,7 @@ o.rebind("SUPER + CTRL + LEFT", "Previous workspace", hl.dsp.focus({ workspace =
 o.rebind("SUPER + CTRL + RIGHT", "Next workspace", hl.dsp.focus({ workspace = "m+1" }))
 
 o.rebind("SUPER + CTRL + RETURN", "Herdr", { launch = "herdr-app", focus = "^herdr-app$" })
+o.bind("SUPER + SHIFT + K", "ZenTerm", { launch = "zenterm-dev", focus = "^dev.zenterm.Linux$" })
 o.rebind("SUPER + SHIFT + RETURN", "Browser", "omarchy-launch-or-focus '^chromium$' omarchy-launch-browser")
 o.rebind("SUPER + SHIFT + B", "Browser", "omarchy-launch-or-focus '^chromium$' omarchy-launch-browser")
 o.rebind("SUPER + SHIFT + A", "ChatGPT", { launch = "chatgpt", focus = "^chatgpt$" })
