@@ -8,43 +8,26 @@ float = order:1 title:Nvim key:cmd+e icon:neovim command:nvim persist:dir
 float = order:2 title:Lazygit key:cmd+g icon:git command:lazygit height:0.78 git:true persist:dir
 float = order:3 title:"Zen Linear" key:cmd+l icon:linear command:zen-linear persist:window
 float = order:4 title:"Zen Octo" key:cmd+o icon:github command:zen-octo persist:window
-float = order:6 title:"Zen Review" key:cmd+r icon:list.bullet.rectangle command:zen-review git:true persist:dir toolbar:false
-float = order:7 title:Yazi key:cmd+y icon:folder command:yazi width:0.9 height:0.9 persist:dir toolbar:false
-float = order:8 title:Btop key:cmd+m icon:waveform.path.ecg.rectangle command:btop persist:window toolbar:false
-float = order:9 title:"Zen Stats" key:cmd+i icon:flowchart command:zen-stats persist:window toolbar:false
+float = order:5 title:"Zen Review" key:cmd+r icon:list.bullet.rectangle command:zen-review git:true persist:dir toolbar:false
+float = order:6 title:Yazi key:cmd+y icon:folder command:yazi width:0.9 height:0.9 persist:dir toolbar:false
+float = order:7 title:Btop key:cmd+m icon:waveform.path.ecg.rectangle command:btop persist:window toolbar:false
+float = order:8 title:"Zen Stats" key:cmd+i icon:flowchart command:zen-stats persist:window toolbar:false
 keybind = clear_screen=none
+keybind = edit_address=none
 keybind = fill_screen=cmd+shift+f
 keybind = focus_sidebar=cmd+ctrl+e
 keybind = nav_down=ctrl+j
 keybind = nav_left=ctrl+h
 keybind = nav_right=ctrl+l
 keybind = nav_up=ctrl+k
-keybind = new_window=none
-keybind = new_workspace=cmd+n
-keybind = next_pane=cmd+]
-keybind = next_tab=cmd+shift+]
 keybind = paste_selection=none
-keybind = prev_pane=cmd+[
-keybind = prev_tab=cmd+shift+[
-keybind = rename_tab=cmd+ctrl+r
-keybind = rename_workspace=cmd+shift+r
+keybind = rename_tab=cmd+shift+r
+keybind = rename_workspace=cmd+ctrl+r
 keybind = resize_down=cmd+ctrl+j
 keybind = resize_left=cmd+ctrl+h
 keybind = resize_right=cmd+ctrl+l
 keybind = resize_up=cmd+ctrl+k
 keybind = search_selection=none
-keybind = select_machine_0=cmd+opt+1
-keybind = select_machine_1=cmd+opt+2
-keybind = select_machine_2=cmd+opt+3
-keybind = select_machine_3=cmd+opt+4
-keybind = select_machine_4=cmd+opt+5
-keybind = select_machine_5=cmd+opt+6
-keybind = select_machine_6=cmd+opt+7
-keybind = select_machine_7=cmd+opt+8
-keybind = select_machine_8=cmd+opt+9
-keybind = select_machine_9=cmd+opt+0
-keybind = toggle_focus_mode=cmd+enter
-window-chrome = true
 cursor-thickness = 3
 reduce-motion = off
 tab-inherit-cwd = true
